@@ -56,6 +56,8 @@ run_container_with_env() {
   
   if ! docker run -d --name ${container_name} \
     -p ${host_port}:${container_port} \
+    -e CONTACT_FORM_SCRIPT_URL="${CONTACT_FORM_SCRIPT_URL}" \
+    -e CONTACT_FORM_SECRET="${CONTACT_FORM_SECRET}" \
     --restart unless-stopped \
     ${image_tag}; then
     handle_error "Failed to run container ${container_name}"
