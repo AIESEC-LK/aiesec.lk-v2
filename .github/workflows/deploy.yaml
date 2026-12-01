@@ -52,6 +52,8 @@ jobs:
             export HOSTPORT=3000
             export TEMP_PORT=8080
             export CONTAINERPORT=3000
+            export CONTACT_FORM_SCRIPT_URL='${{ secrets.CONTACT_FORM_SCRIPT_URL }}'
+            export CONTACT_FORM_SECRET='${{ secrets.CONTACT_FORM_SECRET }}'
             export TAG=aieseclk
 
             ./deploy.sh || exit 1

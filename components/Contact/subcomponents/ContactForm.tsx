@@ -15,28 +15,65 @@ const ContactForm = () => {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setIsSubmitting(true);
 
-    // Show success toast
-    toast({
-      title: "Message sent successfully!",
-      description: "Thank you for reaching out. We'll get back to you soon.",
-      variant: "success",
-    });
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, website: honeypot }),
+      });
+      const result = await res.json().catch(() => null);
 
-    // Clear the form
-    setFormData({
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    });
+      if (!res.ok || !result?.ok) {
+        throw new Error(result?.error || "Failed to send message");
+      }
+
+      toast({
+        title: "Message sent successfully!",
+        description: "Thank you for reaching out. We'll get back to you soon.",
+        variant: "success",
+      });
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch {
+      toast({
+        title: "Couldn't send your message",
+        description:
+          "Something went wrong. Please try again or email us at srilanka@aiesec.net.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 shadow-2xl w-full">
       <form onSubmit={handleSubmit} className="space-y-6">
+        {/* Honeypot field for bots — hidden from real users */}
+        <input
+          type="text"
+          name="website"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
+
         <div>
           <label
             htmlFor="name"
@@ -118,9 +155,10 @@ const ContactForm = () => {
         <Button
           type="submit"
           size="lg"
-          className="w-full bg-primary hover:bg-primary/70 cursor-pointer "
+          disabled={isSubmitting}
+          className="w-full bg-primary hover:bg-primary/70 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          Send Message
+          {isSubmitting ? "Sending..." : "Send Message"}
         </Button>
       </form>
     </div>
