@@ -74,12 +74,10 @@ export function Hero() {
     <section id="home" className="relative border-b-5 border-blue-500 min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 w-full h-full">
         {/* Desktop Video */}
-        {shouldLoadVideo && (
+        {shouldLoadVideo && !isMobile && (
           <video
             ref={videoRef}
-            className={`absolute inset-0 w-full h-full object-cover pointer-events-none ${
-              isMobile ? 'hidden' : 'block'
-            }`}
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             style={{
               width: "100vw",
               height: "150vh",
@@ -106,12 +104,10 @@ export function Hero() {
         )}
 
         {/* Mobile Video */}
-        {shouldLoadVideo && (
+        {shouldLoadVideo && isMobile && (
           <video
             ref={mobileVideoRef}
-            className={`absolute inset-0 w-full h-full object-cover pointer-events-none ${
-              isMobile ? 'block' : 'hidden'
-            }`}
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             style={{
               width: "100vw",
               height: "150vh",
