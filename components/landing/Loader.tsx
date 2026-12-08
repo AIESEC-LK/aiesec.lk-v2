@@ -61,12 +61,12 @@ export function Loader() {
     >
       <p className="loader-corner left-[clamp(16px,3vw,44px)] top-[clamp(18px,3vw,40px)]">AIESEC in Sri Lanka</p>
       <p className="loader-corner right-[clamp(16px,3vw,44px)] top-[clamp(18px,3vw,40px)] text-right">
-        7.87° N &middot; 80.77° E
+        National Committee
       </p>
       <p className="loader-corner bottom-[clamp(22px,3.4vw,48px)] right-[clamp(16px,3vw,44px)] text-right">
-        Youth leadership
+        21 chapters
         <br />
-        since 1995
+        one island
       </p>
       <p className="absolute bottom-[clamp(22px,3.4vw,48px)] left-[clamp(16px,3vw,44px)] flex items-start font-display font-extrabold leading-[0.8] [font-stretch:70%]">
         <span className="text-[clamp(56px,9vw,150px)] tabular-nums tracking-[-0.02em]">

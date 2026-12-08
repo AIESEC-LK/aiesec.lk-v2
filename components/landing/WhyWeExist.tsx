@@ -6,13 +6,13 @@ import { spotlightPhotos as s, type PhotoAsset } from "@/constants/photos";
 import { Photo } from "@/components/home/Photo";
 
 const reasons: { word: string; note: string; photo: PhotoAsset; tilt: number }[] = [
-  { word: "Lead", note: "your first team is waiting on campus", photo: s.dinukaSession, tilt: -4 },
-  { word: "Explore", note: "six weeks that change everything", photo: s.rajarataLineDance, tilt: 5 },
-  { word: "Connect", note: "friends in every time zone", photo: s.micConversation, tilt: -3 },
-  { word: "Grow", note: "past the edge of what you know", photo: s.speakerProfile, tilt: 4 },
+  { word: "Self-aware", note: "know what you stand for, and why", photo: s.dinukaSession, tilt: -4 },
+  { word: "Solution-oriented", note: "see a problem, move first", photo: s.rajarataLineDance, tilt: 5 },
+  { word: "World citizen", note: "at home in any culture", photo: s.micConversation, tilt: -3 },
+  { word: "Empowering others", note: "lift the people around you", photo: s.speakerProfile, tilt: 4 },
 ];
 
-/** A pinned blue world: the reasons we exist travel sideways, letter by letter. */
+/** A pinned blue world: the four qualities of the AIESEC leadership model travel sideways, letter by letter. */
 export function WhyWeExist() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
@@ -50,17 +50,17 @@ export function WhyWeExist() {
           className="absolute inset-0 grid place-content-center justify-items-center px-[var(--gutter)] text-center"
         >
           <p className="mb-[3vh] rounded-lg bg-white px-3 py-1.5 font-display text-sm font-bold uppercase tracking-[0.04em] text-blue">
-            Why we exist
+            The AIESEC leadership model
           </p>
           <h2
             id="why-heading"
             className="font-display text-[min(13vw,15vh)] font-black uppercase leading-[0.8] tracking-[-0.01em] [font-stretch:72%]"
           >
-            We&apos;re here for
+            Every term,
             <br />
-            young people
+            we build leaders
             <br />
-            <span className="font-serif font-normal normal-case italic tracking-[-0.03em] text-sun">who want more.</span>
+            <span className="font-serif font-normal normal-case italic tracking-[-0.03em] text-sun">who are&hellip;</span>
           </h2>
         </motion.div>
 
@@ -88,17 +88,26 @@ function Reason({
   progress: MotionValue<number>;
 }) {
   const start = 0.18 + index * 0.14;
-  const letters = `To ${reason.word}`.split("");
+  // Break only after spaces and hyphens, so a long quality wraps cleanly on phones.
+  const tokens = reason.word.split(/(?<=[- ])/);
+  let n = 0;
   return (
     <div className="relative flex items-center gap-[3vh] max-md:w-[84vw] max-md:flex-col max-md:items-start max-md:gap-[4vh]">
-      <span className="absolute -left-[4vh] -top-[22vh] font-display max-md:-top-[8vh] max-md:left-0 text-[6vh] font-black text-white/35 [font-stretch:70%]">
+      <span className="absolute left-0 -top-[20vh] font-display max-md:-top-[8vh] text-[6vh] font-black text-white/35 [font-stretch:70%]">
         {String(index + 1).padStart(2, "0")}
       </span>
-      <p className="whitespace-nowrap font-display text-[min(30vh,22vw)] font-black uppercase leading-[0.8] tracking-[-0.02em] max-md:text-[18vw] [font-stretch:72%]">
-        {letters.map((ch, i) => (
-          <Letter key={i} progress={progress} at={start + i * 0.008}>
-            {ch === " " ? " " : ch}
-          </Letter>
+      <p className="whitespace-nowrap font-display text-[min(24vh,17vw)] font-black uppercase leading-[0.8] tracking-[-0.02em] [font-stretch:72%] max-md:whitespace-normal max-md:text-[16vw] max-md:leading-[0.85]">
+        {tokens.map((token) => (
+          <span key={token} className="inline-block whitespace-nowrap">
+            {token.split("").map((ch) => {
+              const at = start + n++ * 0.008;
+              return (
+                <Letter key={at} progress={progress} at={at}>
+                  {ch}
+                </Letter>
+              );
+            })}
+          </span>
         ))}
       </p>
       <figure
@@ -129,13 +138,13 @@ function StaticReasons() {
   return (
     <section aria-labelledby="why-heading" className="bg-blue px-[var(--gutter)] py-24 text-white">
       <h2 id="why-heading" className="font-display text-[clamp(3rem,9vw,8rem)] font-black uppercase leading-[0.85] [font-stretch:72%]">
-        We&apos;re here for young people who want more.
+        Every term, we build leaders who are self-aware, solution-oriented, world citizens and empowering others.
       </h2>
       <ul className="mt-12 grid gap-8 md:grid-cols-4">
         {reasons.map((r) => (
           <li key={r.word}>
             <Photo photo={r.photo} sizes="25vw" className="aspect-square w-full rounded-3xl object-cover" />
-            <p className="mt-4 font-display text-3xl font-black uppercase">To {r.word}</p>
+            <p className="mt-4 font-display text-3xl font-black uppercase">{r.word}</p>
             <p className="font-serif italic">{r.note}</p>
           </li>
         ))}

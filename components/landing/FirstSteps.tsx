@@ -22,7 +22,7 @@ const beats = [
   { value: "1,800+", label: "students leading right now" },
   { value: String(entities.length), label: "university chapters, Jaffna to Ruhuna" },
   { value: "1,500+", label: "exchanges, in and out of Sri Lanka" },
-  { value: "30+", label: "years of first steps" },
+  { value: "30+", label: "years building leaders" },
 ];
 
 export function FirstSteps() {
@@ -47,11 +47,12 @@ export function FirstSteps() {
           className="absolute left-1/2 top-1/2 z-20 w-[min(860px,88vw)] -translate-x-1/2 -translate-y-1/2 text-center"
         >
           <h2 id="steps-heading" className="font-serif text-[clamp(34px,4.4vw,78px)] leading-[1.04] tracking-[-0.012em]">
-            Leadership grows when young people <em className="text-blue">step into the world.</em>
+            One national team. <em className="text-blue">Every corner of the island.</em>
           </h2>
           <p className="mx-auto mt-[4vh] max-w-[38em] font-serif text-[clamp(18px,1.5vw,26px)] leading-normal text-ink/80">
-            Since 1995, AIESEC in Sri Lanka has been where students take that first step: to go abroad, to
-            welcome the world home, and to lead the people around them while they do it.
+            AIESEC in Sri Lanka is the national body of AIESEC on the island. Since 1995 our national
+            committee has backed university chapters from Jaffna to Ruhuna, so any student who joins can run
+            a team, cross a border and bring the world home.
           </p>
         </motion.div>
 
@@ -101,7 +102,7 @@ function StaticSteps() {
   return (
     <section aria-labelledby="steps-heading" className="bg-paper px-[var(--gutter)] py-24 text-ink">
       <h2 id="steps-heading" className="max-w-4xl font-serif text-[clamp(2.2rem,4.4vw,4.8rem)] leading-tight">
-        Leadership grows when young people <em className="text-blue">step into the world.</em>
+        One national team. <em className="text-blue">Every corner of the island.</em>
       </h2>
       <dl className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {beats.map((b) => (

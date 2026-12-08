@@ -6,15 +6,13 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { albumPhotos as a, spotlightPhotos as s } from "@/constants/photos";
 import { links } from "@/constants/site";
 import { Photo } from "@/components/home/Photo";
-import { Postmark } from "./Postmark";
 
-/** The inbound (iCX) invitation, written as a letter from the island to the world. */
+/** The inbound (iGV and iGT) invitation, written as a letter from the island to the world. */
 export function DearWorld() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const cardA = useTransform(p, [0, 1], ["12vh", "-14vh"]);
   const cardB = useTransform(p, [0, 1], ["24vh", "-24vh"]);
-  const stamp = useTransform(p, [0.15, 0.5], [-40, 0]);
 
   return (
     <section
@@ -25,7 +23,7 @@ export function DearWorld() {
     >
       <div className="mx-auto grid max-w-[1440px] gap-16 px-[var(--gutter)] py-28 md:py-40 lg:grid-cols-12">
         <div className="relative lg:col-span-7">
-          <p className="eyebrow text-blue">Sincerely Sri Lankan &middot; for international youth</p>
+          <p className="eyebrow text-blue">Come to Sri Lanka &middot; for international youth</p>
           <h2 id="dear-world-heading" className="mt-6 font-serif text-[clamp(3.5rem,9vw,9rem)] italic leading-[0.85] tracking-[-0.035em]">
             Dear world,
           </h2>
@@ -39,7 +37,7 @@ export function DearWorld() {
               hands, and leave with friends on the other side of the world.
             </p>
             <p className="pt-2 not-italic">
-              Sincerely,
+              With love from the island,
               <br />
               <span className="font-display text-xl font-black uppercase tracking-[0.02em] [font-stretch:80%]">
                 The youth of Sri Lanka
@@ -60,7 +58,7 @@ export function DearWorld() {
             </a>
           </div>
           <Link href="/sincerely-sri-lankan" className="link-underline mt-6 inline-block font-bold">
-            Visit Sincerely Sri Lankan
+            How coming to Sri Lanka works
           </Link>
         </div>
 
@@ -73,9 +71,6 @@ export function DearWorld() {
             <Photo photo={a.vietnamDance} sizes="(min-width: 1024px) 28vw, 64vw" className="aspect-[4/3] w-full object-cover" />
             <figcaption>Friends from AIESEC in Vietnam</figcaption>
           </motion.figure>
-          <motion.div style={{ rotate: stamp }} className="absolute right-[6%] top-0 w-[38%] max-w-[200px] text-blue">
-            <Postmark />
-          </motion.div>
         </div>
       </div>
     </section>

@@ -12,6 +12,7 @@ import {
 } from "framer-motion";
 import { spotlightPhotos as s, type PhotoAsset } from "@/constants/photos";
 import { Photo } from "@/components/home/Photo";
+import { entities } from "@/constants/entities";
 
 type Rect = { top: number; left: number; width: number; height: number };
 type Tile = Rect & { photo: PhotoAsset; drift: [number, number]; delay: number };
@@ -19,28 +20,30 @@ type Tile = Rect & { photo: PhotoAsset; drift: [number, number]; delay: number }
 /** Layouts in percent of the viewport. The video tile opens up to fill the screen. */
 const layouts: Record<"wide" | "narrow", { video: Rect; card: Rect; tiles: Tile[] }> = {
   wide: {
-    card: { top: 15, left: 4, width: 30, height: 74 },
-    video: { top: 15, left: 36, width: 32, height: 52 },
+    card: { top: 13, left: 3, width: 31, height: 75 },
+    video: { top: 13, left: 35.5, width: 35.5, height: 75 },
     tiles: [
-      { photo: s.greenJerseyDance, top: 15, left: 70, width: 26, height: 30, drift: [40, -30], delay: 0.15 },
-      { photo: s.delegateBraids, top: 48, left: 70, width: 12, height: 41, drift: [30, 40], delay: 0.3 },
-      { photo: s.imTrioLaptop, top: 48, left: 84, width: 12, height: 20, drift: [60, 10], delay: 0.4 },
-      { photo: s.showcaserShirt, top: 71, left: 84, width: 12, height: 18, drift: [50, 50], delay: 0.5 },
-      { photo: s.mcTeamPortrait, top: 70, left: 36, width: 15, height: 19, drift: [-10, 60], delay: 0.35 },
-      { photo: s.outdoorLaughter, top: 70, left: 53, width: 15, height: 19, drift: [10, 60], delay: 0.45 },
+      { photo: s.greenJerseyDance, top: 13, left: 72.5, width: 24.5, height: 29, drift: [40, -30], delay: 0.15 },
+      { photo: s.delegateBraids, top: 44, left: 72.5, width: 11.5, height: 44, drift: [30, 40], delay: 0.3 },
+      { photo: s.imTrioLaptop, top: 44, left: 85.5, width: 11.5, height: 21, drift: [60, 10], delay: 0.4 },
+      { photo: s.showcaserShirt, top: 67, left: 85.5, width: 11.5, height: 21, drift: [50, 50], delay: 0.5 },
     ],
   },
   narrow: {
-    card: { top: 11, left: 4, width: 92, height: 40 },
-    video: { top: 53, left: 4, width: 60, height: 32 },
+    card: { top: 9, left: 4, width: 92, height: 51 },
+    video: { top: 62, left: 4, width: 60, height: 27 },
     tiles: [
-      { photo: s.greenJerseyDance, top: 53, left: 66, width: 30, height: 15, drift: [50, -10], delay: 0.2 },
-      { photo: s.delegateBraids, top: 70, left: 66, width: 30, height: 15, drift: [50, 20], delay: 0.35 },
-      { photo: s.mcTeamPortrait, top: 87, left: 4, width: 44, height: 11, drift: [-20, 40], delay: 0.4 },
-      { photo: s.outdoorLaughter, top: 87, left: 52, width: 44, height: 11, drift: [20, 40], delay: 0.5 },
+      { photo: s.greenJerseyDance, top: 62, left: 66, width: 30, height: 13, drift: [50, -10], delay: 0.2 },
+      { photo: s.delegateBraids, top: 77, left: 66, width: 30, height: 12, drift: [50, 20], delay: 0.35 },
     ],
   },
 };
+
+const stats = [
+  { value: "1995", label: "Founded" },
+  { value: String(entities.length), label: "Chapters" },
+  { value: "110+", label: "Countries" },
+];
 
 const box = (r: Rect) => ({ top: `${r.top}%`, left: `${r.left}%`, width: `${r.width}%`, height: `${r.height}%` });
 
@@ -76,7 +79,7 @@ export function IntroHero() {
   const iLeft = useTransform(p, grow, [v.left, 0]);
   const iRadius = useTransform(p, grow, [18, 0]);
   const clipPath = useMotionTemplate`inset(${iTop}% ${iRight}% ${iBottom}% ${iLeft}% round ${iRadius}px)`;
-  const videoScale = useTransform(p, grow, [1.25, 1]);
+  const videoScale = useTransform(p, grow, [1.08, 1]);
 
   const cardX = useTransform(p, [0.02, 0.24], ["0%", "-60%"]);
   const cardOpacity = useTransform(p, [0.06, 0.2], [1, 0]);
@@ -118,21 +121,36 @@ export function IntroHero() {
             revealed ? "is-in" : ""
           }`}
         >
-          <p className="eyebrow text-white/80">Empowering youth since 1995</p>
-          <h1 className="mt-4 font-serif text-[min(16vw,9vh)] italic leading-[0.86] tracking-[-0.035em] min-[900px]:text-[min(6vw,12vh)]">
+          <p className="eyebrow text-white/80">National Committee &middot; Since 1995</p>
+          <h1 className="mt-3 font-serif text-[min(19vw,9.5vh)] italic leading-[0.84] tracking-[-0.035em] min-[900px]:mt-5 min-[900px]:text-[min(7vw,13vh)]">
             <span className="block">AIESEC</span>
-            <span className="block pl-[0.6em] not-italic font-display font-black uppercase [font-stretch:70%] tracking-[-0.01em]">
+            <span className="block not-italic font-display font-black uppercase [font-stretch:68%] tracking-[-0.01em]">
               in Sri Lanka
             </span>
           </h1>
-          <p className="mt-auto max-w-[30em] pt-6 text-[15px] leading-relaxed text-white/90 min-[900px]:text-base">
-            Young people grow into leaders here. We send Sri Lankan students to volunteer, intern and teach
-            abroad, welcome the world to the island, and run it all ourselves.
+          <p className="mt-4 max-w-[30em] text-[15px] leading-relaxed text-white/90 max-[899px]:hidden min-[900px]:text-[clamp(15px,1.1vw,18px)]">
+            The national home of the world&apos;s largest youth-run organisation. One national team and{" "}
+            {entities.length} university chapters, run entirely by students.
           </p>
-          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold uppercase tracking-[0.06em]">
-            <a href="#programmes" className="link-underline">Go abroad</a>
-            <Link href="/sincerely-sri-lankan" className="link-underline">Come to Sri Lanka</Link>
-            <a href="#contact" className="link-underline">Partner with us</a>
+          <dl className="mt-auto grid grid-cols-3 border-t border-white/25 pt-4">
+            {stats.map((stat) => (
+              <div key={stat.label} className="border-r border-white/25 pr-3 last:border-r-0 [&:not(:first-child)]:pl-3">
+                <dt className="sr-only">{stat.label}</dt>
+                <dd className="font-display text-[clamp(1.6rem,2.6vw,2.6rem)] font-black leading-none [font-stretch:70%]">{stat.value}</dd>
+                <dd className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-white/75">{stat.label}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <a href="#programmes" className="rounded-full bg-white px-5 py-3 text-sm font-bold text-blue transition-transform hover:-translate-y-0.5">
+              Go abroad
+            </a>
+            <a href="#contact" className="rounded-full px-5 py-3 text-sm font-bold ring-1 ring-white/60 transition-colors hover:bg-white/10">
+              Partner with us
+            </a>
+            <Link href="/sincerely-sri-lankan" className="link-underline px-2 text-sm font-bold">
+              Come to Sri Lanka
+            </Link>
           </div>
         </motion.div>
 
@@ -157,7 +175,7 @@ export function IntroHero() {
           </p>
         </motion.div>
 
-        <ScrollCue progress={p} />
+        <ChapterTicker progress={p} revealed={revealed} />
       </motion.div>
     </section>
   );
@@ -185,23 +203,38 @@ function DriftTile({
       <Photo
         photo={tile.photo}
         sizes="(min-width: 900px) 26vw, 45vw"
-        priority={index < 2}
+        priority
         className="h-full w-full object-cover"
       />
     </motion.figure>
   );
 }
 
-function ScrollCue({ progress }: { progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, [0, 0.04], [1, 0]);
+/** Every chapter we back, running along the foot of the first screen. */
+function ChapterTicker({ progress, revealed }: { progress: MotionValue<number>; revealed: boolean }) {
+  const opacity = useTransform(progress, [0, 0.08], [1, 0]);
+  const names = entities.map((e) => e.name);
   return (
-    <motion.p
+    <motion.div
       aria-hidden
       style={{ opacity }}
-      className="absolute bottom-5 left-1/2 z-30 -translate-x-1/2 text-xs font-bold uppercase tracking-[0.16em] text-ink/60"
+      className={`absolute inset-x-0 bottom-0 z-20 flex h-[9%] items-center overflow-hidden transition-opacity duration-700 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] ${
+        revealed ? "" : "!opacity-0"
+      }`}
     >
-      Scroll
-    </motion.p>
+      <div className="marquee flex w-max shrink-0 items-center">
+        {[0, 1].map((copy) => (
+          <p key={copy} className="flex shrink-0 items-center">
+            {names.map((name) => (
+              <span key={name} className="flex items-center whitespace-nowrap px-5 font-display text-[13px] font-bold uppercase tracking-[0.12em] text-ink/55">
+                {name}
+                <span className="ml-10 inline-block h-1.5 w-1.5 rounded-full bg-blue" />
+              </span>
+            ))}
+          </p>
+        ))}
+      </div>
+    </motion.div>
   );
 }
 
@@ -217,8 +250,9 @@ function HeroVideo() {
       poster="/videos/hero-poster.webp"
       aria-label="Moments from AIESEC in Sri Lanka"
     >
-      <source src="/videos/hero-loop.webm" type="video/webm" />
-      <source src="/videos/hero-loop.mp4" type="video/mp4" />
+      <source src="/videos/hero-1080.webm" type="video/webm" media="(min-width: 900px)" />
+      <source src="/videos/hero-1080.mp4" type="video/mp4" media="(min-width: 900px)" />
+      <source src="/videos/hero-720.mp4" type="video/mp4" />
     </video>
   );
 }
@@ -231,7 +265,7 @@ function StaticHero() {
         <div className="absolute inset-0 bg-ink/55" />
       </div>
       <div className="relative mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-[var(--gutter)] pb-16 pt-32">
-        <p className="eyebrow text-white/80">Empowering youth since 1995</p>
+        <p className="eyebrow text-white/80">National Committee &middot; Since 1995</p>
         <h1 className="mt-4 font-serif text-[clamp(3.5rem,10vw,9rem)] italic leading-[0.86]">AIESEC in Sri Lanka</h1>
         <p className="mt-8 font-display text-[clamp(2rem,6vw,5rem)] font-black uppercase leading-[0.9] [font-stretch:68%]">
           Walk into the unknown. Unlock the growth.

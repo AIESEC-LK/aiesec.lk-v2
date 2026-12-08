@@ -72,7 +72,7 @@ function Flyer({ photo, index, progress }: { photo: PhotoAsset; index: number; p
 function Finale({ inline = false }: { inline?: boolean }) {
   const body = (
     <>
-      <p className="eyebrow text-white/70">Ready when you are</p>
+      <p className="eyebrow text-white/70">Term 26.27 is open</p>
       <p className="mt-5 font-display text-[clamp(4rem,13vw,12rem)] font-black uppercase leading-[0.8] [font-stretch:68%]">
         Your <span className="font-serif font-normal normal-case italic text-sun">turn.</span>
       </p>

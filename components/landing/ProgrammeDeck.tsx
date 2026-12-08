@@ -43,15 +43,15 @@ export function ProgrammeDeck() {
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden [perspective:1500px]">
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_55%,rgb(3_126_243/0.12),transparent_70%)]" />
-        <p className="eyebrow absolute left-[var(--gutter)] top-[13vh] text-blue">Our exchange programmes ({String(n).padStart(2, "0")})</p>
+        <p className="eyebrow absolute left-[var(--gutter)] top-[10vh] text-blue">Exchange programmes &middot; {String(n).padStart(2, "0")}</p>
 
         <motion.h2
           id="programmes-heading"
           style={{ scale: headScale, opacity: headOpacity }}
           className="absolute inset-0 grid place-content-center text-center font-display text-[min(14vw,20vh)] font-black uppercase leading-[0.8] tracking-[-0.01em] [font-stretch:68%]"
         >
-          {n === 5 ? "Five" : n} ways to
-          <span className="font-serif font-normal normal-case italic tracking-[-0.03em] text-blue">go global</span>
+          {n === 5 ? "Five" : n} exchanges.
+          <span className="font-serif font-normal normal-case italic tracking-[-0.03em] text-blue">Pick yours.</span>
         </motion.h2>
 
         <div className="absolute inset-0 [transform-style:preserve-3d]">
@@ -82,7 +82,7 @@ function Card({ programme, index, progress }: { programme: Programme; index: num
   return (
     <motion.article
       style={{ z, y, rotateX, rotate: rotateZ, opacity, backgroundColor: programme.color }}
-      className="absolute left-1/2 top-1/2 flex h-[min(72vh,640px)] w-[min(88vw,980px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[28px] text-white shadow-[0_40px_90px_-30px_rgb(11_27_46/0.55)] md:flex-row"
+      className="absolute left-1/2 top-[54%] flex h-[min(70vh,640px)] w-[min(88vw,980px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[28px] text-white shadow-[0_40px_90px_-30px_rgb(11_27_46/0.55)] md:flex-row"
     >
       <div className="relative h-[42%] md:h-auto md:w-[52%]">
         <Photo photo={programme.photo} sizes="(min-width: 768px) 50vw, 90vw" className="h-full w-full object-cover" />
@@ -112,7 +112,7 @@ function StaticDeck() {
   return (
     <section id="programmes" aria-labelledby="programmes-heading" className="bg-paper px-[var(--gutter)] py-24 text-ink">
       <h2 id="programmes-heading" className="font-display text-[clamp(3rem,8vw,7rem)] font-black uppercase leading-[0.85] [font-stretch:68%]">
-        Five ways to go global
+        Five exchanges. Pick yours.
       </h2>
       <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {programmes.map((pr) => (
