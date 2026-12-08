@@ -31,6 +31,17 @@ export const spotlightPhotos = {
   wayambaLegacy: spotlight("wayamba-legacy", "Black and white photo of members from Wayamba University watching a film, their shirts reading Legacy"),
 } satisfies Record<string, PhotoAsset>;
 
+const feature = (name: string, alt: string): PhotoAsset => ({ name, width: 2000, height: 1162, alt });
+
+/** Photos chosen for specific programmes and the big feature placements. */
+export const featurePhotos = {
+  ogteFacilitator: feature("ogte-facilitator", "A facilitator in a green jersey leading a session in front of a projected slide"),
+  ogvGreenTeam: feature("ogv-green-team", "Members in green striped jerseys dancing and laughing on stage"),
+  igvSilverJacket: feature("igv-silver-jacket", "A host in a silver jacket and hat pointing at the crowd"),
+  ogtaFloorChat: feature("ogta-floor-chat", "An international delegate and a Sri Lankan member talking on the session floor"),
+  sessionFloor: feature("session-floor", "A facilitator addressing delegates seated across the hall floor"),
+} satisfies Record<string, PhotoAsset>;
+
 /** Wider NLDS 2026 album, used for the photo wall and supporting images. */
 export const albumPhotos = {
   biggestFear: nlds("biggest-fear-session", "A speaker asking the room about their biggest fear for the future"),

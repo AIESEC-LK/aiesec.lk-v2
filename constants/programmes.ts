@@ -1,4 +1,4 @@
-import { albumPhotos, spotlightPhotos, type PhotoAsset } from "./photos";
+import { albumPhotos, featurePhotos, type PhotoAsset } from "./photos";
 import { links } from "./site";
 
 export type Programme = {
@@ -28,7 +28,7 @@ export const programmes: Programme[] = [
     duration: "6 to 8 weeks",
     href: links.signup,
     cta: "Sign up",
-    photo: albumPhotos.vietnamDance,
+    photo: featurePhotos.ogvGreenTeam,
   },
   {
     id: "ogta",
@@ -41,7 +41,7 @@ export const programmes: Programme[] = [
     duration: "6 to 18 months",
     href: links.apply,
     cta: "Apply",
-    photo: spotlightPhotos.imTrioLaptop,
+    photo: featurePhotos.ogtaFloorChat,
   },
   {
     id: "ogte",
@@ -54,7 +54,7 @@ export const programmes: Programme[] = [
     duration: "6 weeks to 18 months",
     href: links.apply,
     cta: "Apply",
-    photo: spotlightPhotos.speakerProfile,
+    photo: featurePhotos.ogteFacilitator,
   },
   {
     id: "igv",
@@ -67,7 +67,7 @@ export const programmes: Programme[] = [
     duration: "6 to 8 weeks",
     href: "/sincerely-sri-lankan#volunteer",
     cta: "Search projects",
-    photo: spotlightPhotos.delegateBraids,
+    photo: featurePhotos.igvSilverJacket,
   },
   {
     id: "igt",
