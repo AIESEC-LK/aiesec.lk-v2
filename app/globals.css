@@ -239,4 +239,7 @@ html {
 /* Chapter ticker under the hero */
 .marquee { animation: marquee 70s linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+.marquee-row { animation: marquee 60s linear infinite; }
+.marquee-reverse { animation-direction: reverse; animation-duration: 70s; }
+.marquee-row:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee, .marquee-row { animation: none; } }

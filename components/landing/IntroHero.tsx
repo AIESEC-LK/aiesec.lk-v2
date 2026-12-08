@@ -42,7 +42,7 @@ const layouts: Record<"wide" | "narrow", { video: Rect; card: Rect; tiles: Tile[
 const stats = [
   { value: "1995", label: "Founded" },
   { value: String(entities.length), label: "Chapters" },
-  { value: "110+", label: "Countries" },
+  { value: "100+", label: "Countries" },
 ];
 
 const box = (r: Rect) => ({ top: `${r.top}%`, left: `${r.left}%`, width: `${r.width}%`, height: `${r.height}%` });
@@ -213,7 +213,7 @@ function DriftTile({
 /** Every chapter we back, running along the foot of the first screen. */
 function ChapterTicker({ progress, revealed }: { progress: MotionValue<number>; revealed: boolean }) {
   const opacity = useTransform(progress, [0, 0.08], [1, 0]);
-  const names = entities.map((e) => e.name);
+  const names = entities.map((e) => `AIESEC in ${e.lc}`);
   return (
     <motion.div
       aria-hidden
