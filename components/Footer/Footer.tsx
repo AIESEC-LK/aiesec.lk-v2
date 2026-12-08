@@ -1,130 +1,102 @@
-import React from "react";
 import Link from "next/link";
-import { footer } from "@/constants/footer";
 import { contactInfo } from "@/constants/contact";
-import {
-  FaFacebook,
-  FaInstagram,
-  FaLinkedin,
-  FaXTwitter,
-} from "react-icons/fa6";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { links, navLinks, photoCredit } from "@/constants/site";
 
-const Footer = () => {
+const getInvolved = [
+  { href: links.signup, label: "Become a member" },
+  { href: links.signup, label: "Global Volunteer" },
+  { href: links.apply, label: "Global Talent" },
+  { href: links.apply, label: "Global Teacher" },
+  { href: "/partner-portal", label: "Partner portal" },
+];
+
+const socials = [
+  { label: "Instagram", href: contactInfo.socialMedia.instagram },
+  { label: "LinkedIn", href: contactInfo.socialMedia.linkedin },
+  { label: "Facebook", href: contactInfo.socialMedia.facebook },
+  { label: "X", href: contactInfo.socialMedia.twitter },
+];
+
+export default function Footer() {
   return (
-    <footer
-      id="footer"
-      className="bg-gradient-to-br from-gray-50 via-white to-gray-50 border-t  border-gray-200"
-    >
-      <div className="container mx-auto px-6 py-16">
-        {/* Main Footer Content */}
-        <div className="flex flex-col  lg:flex-row justify-between gap-12 mb-12  ">
-          {/* Brand Section */}
-          <div className="space-y-4   max-w-fit">
+    <footer className="bg-ink text-white">
+      <div className="mx-auto max-w-[1440px] px-5 pt-20 md:px-10 md:pt-28">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/footer/Aiesec-Black-Logo.avif"
+              src="/images/navigation/aiesec-logo-white.png"
               alt="AIESEC"
-              className="h-12 w-auto"
+              width={1265}
+              height={259}
+              loading="lazy"
+              className="h-7 w-auto"
             />
-            <p className="text-sm text-muted-foreground leading-relaxed" style={{maxWidth: "50.1vh"}}>
-              {footer.description}
+            <p className="mt-6 max-w-sm leading-relaxed text-white/70">
+              AIESEC is a non-political, independent, not-for-profit organisation run by young people. AIESEC in
+              Sri Lanka has been part of the global network since 1995.
             </p>
-            <div className="flex gap-3 pt-2">
-              <Link
-                href={contactInfo.socialMedia.facebook}
-                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-primary hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110"
-                target="_blank"
-              >
-                <FaFacebook className="w-5 h-5" />
-              </Link>
-              <Link
-                href={contactInfo.socialMedia.instagram}
-                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-primary hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110"
-                target="_blank"
-              >
-                <FaInstagram className="w-5 h-5" />
-              </Link>
-              <Link
-                href={contactInfo.socialMedia.linkedin}
-                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-primary hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110"
-                target="_blank"
-              >
-                <FaLinkedin className="w-5 h-5" />
-              </Link>
-              <Link
-                href={contactInfo.socialMedia.twitter}
-                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-primary hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110"
-                target="_blank"
-              >
-                <FaXTwitter className="w-5 h-5" />
-              </Link>
-            </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="  max-w-fit">
-            <h3 className="text-base font-bold text-foreground mb-4">
-              Quick Links
-            </h3>
-            <ul className="space-y-3">
-              {footer.links.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-primary hover:translate-x-1 inline-block transition-all duration-300"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
+          <FooterColumn title="Explore" className="lg:col-span-2 lg:col-start-6">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="hover:underline">{link.label}</Link>
+              </li>
+            ))}
+          </FooterColumn>
+
+          <FooterColumn title="Get involved" className="lg:col-span-2">
+            {getInvolved.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} className="hover:underline">{link.label}</a>
+              </li>
+            ))}
+          </FooterColumn>
+
+          <FooterColumn title="Reach us" className="lg:col-span-3">
+            <li>
+              <a href={`mailto:${contactInfo.email}`} className="hover:underline">{contactInfo.email}</a>
+            </li>
+            <li>
+              <a href={`tel:${contactInfo.phone.replace(/\s/g, "")}`} className="hover:underline">{contactInfo.phone}</a>
+            </li>
+            <li className="text-white/70">{contactInfo.address}</li>
+            <li className="flex flex-wrap gap-x-5 gap-y-1 pt-2">
+              {socials.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                  {s.label}
+                </a>
               ))}
-            </ul>
-          </div>
-
-          {/* Contact Information */}
-          <div className=" max-w-fit">
-            <h3 className="text-base font-bold text-foreground mb-4">
-              Contact Us
-            </h3>
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  href={`mailto:${contactInfo.email}`}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-start gap-2 group"
-                >
-                  <Mail className="w-4 h-4 mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                  <span>{contactInfo.email}</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`tel:${contactInfo.phone}`}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-start gap-2 group"
-                >
-                  <Phone className="w-4 h-4 mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                  <span>{contactInfo.phone}</span>
-                </Link>
-              </li>
-              <li className="text-sm text-muted-foreground flex items-start gap-2">
-                <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <span>{contactInfo.address}</span>
-              </li>
-            </ul>
-          </div>
-
-          
+            </li>
+          </FooterColumn>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-gray-200"></div>
+        <p
+          aria-hidden
+          className="display mt-20 select-none whitespace-nowrap text-[clamp(2.5rem,10.6vw,9.5rem)] leading-[0.8] text-white/[0.07] md:mt-28"
+        >
+          AIESEC Sri Lanka
+        </p>
 
-        {/* Bottom Bar */}
-        <div className="pt-8  flex flex-col justify-center items-center  text-sm text-muted-foreground">
-
-          <p className="flex items-center hover:scale-120 transition-transform duration-300 cursor-pointer">{footer.developer}</p>
+        <div className="flex flex-col gap-3 border-t border-white/15 py-8 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
+          <p>&copy; {new Date().getFullYear()} AIESEC in Sri Lanka</p>
+          <p>{photoCredit}</p>
+          <p className="flex gap-6">
+            <Link href="/privacy-and-cookie-policy" className="hover:text-white">Privacy and cookies</Link>
+            <span>Built by the Dev.Team</span>
+          </p>
         </div>
       </div>
     </footer>
   );
-};
+}
 
-export default Footer;
+function FooterColumn({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
+  return (
+    <div className={className}>
+      <h2 className="eyebrow text-white/50">{title}</h2>
+      <ul className="mt-5 space-y-3">{children}</ul>
+    </div>
+  );
+}
