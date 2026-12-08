@@ -73,8 +73,9 @@ export default function SincerelySriLankan() {
             poster="/videos/hero-poster.webp"
             aria-hidden
           >
-            <source src="/videos/hero-loop.webm" type="video/webm" />
-            <source src="/videos/hero-loop.mp4" type="video/mp4" />
+            <source src="/videos/hero-1080.webm" type="video/webm" media="(min-width: 900px)" />
+            <source src="/videos/hero-1080.mp4" type="video/mp4" media="(min-width: 900px)" />
+            <source src="/videos/hero-720.mp4" type="video/mp4" />
           </video>
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_27_46/0.35)_0%,rgb(11_27_46/0.2)_40%,rgb(11_27_46/0.85)_100%)]" />
           <div className="relative mx-auto w-full max-w-[1440px] px-[var(--gutter)] pb-[10vh] pt-40">
