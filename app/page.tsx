@@ -1,12 +1,14 @@
 import Navigation from "@/components/Navigation/Navigation";
 import Footer from "@/components/Footer/Footer";
-import { Hero } from "@/components/home/Hero";
-import { VisionStory } from "@/components/home/VisionStory";
-import { Impact } from "@/components/home/Impact";
-import { Programmes } from "@/components/home/Programmes";
-import { Experience } from "@/components/home/Experience";
+import { SmoothScroll } from "@/components/landing/SmoothScroll";
+import { Loader } from "@/components/landing/Loader";
+import { IntroHero } from "@/components/landing/IntroHero";
+import { WhyWeExist } from "@/components/landing/WhyWeExist";
+import { ProgrammeDeck } from "@/components/landing/ProgrammeDeck";
+import { FirstSteps } from "@/components/landing/FirstSteps";
+import { DearWorld } from "@/components/landing/DearWorld";
+import { TakeFlight } from "@/components/landing/TakeFlight";
 import { Chapters } from "@/components/home/Chapters";
-import { PhotoWall } from "@/components/home/PhotoWall";
 import { Partners } from "@/components/home/Partners";
 import { Faq } from "@/components/home/Faq";
 import { Contact } from "@/components/home/Contact";
@@ -14,17 +16,19 @@ import { Contact } from "@/components/home/Contact";
 export default function Home() {
   return (
     <>
-      <Navigation overlay />
+      <SmoothScroll />
+      <Loader />
+      <Navigation />
       <main>
-        <Hero />
-        <VisionStory />
-        <Impact />
-        <Programmes />
-        <Experience />
+        <IntroHero />
+        <WhyWeExist />
+        <ProgrammeDeck />
+        <FirstSteps />
+        <DearWorld />
         <Chapters />
-        <PhotoWall />
         <Partners />
         <Faq />
+        <TakeFlight />
         <Contact />
       </main>
       <Footer />

@@ -46,7 +46,8 @@
   --color-blue-deep: #0262c0;
   --color-ink: #0b1b2e;
   --color-ink-soft: #3d4a5c;
-  --color-paper: #f5f2ec;
+  --color-paper: #f7f1ea;
+  --color-sun: #ffc845;
   --color-gv: #f85a40;
   --color-gta: #0cb9c1;
   --color-gte: #f48924;
@@ -141,4 +142,96 @@ html {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+/* ---- Landing page ---------------------------------------------------- */
+
+:root {
+  --gutter: clamp(16px, 3vw, 48px);
+}
+
+/* A section that slides over the pinned one before it, like a sheet of paper. */
+.sheet {
+  border-radius: clamp(22px, 3vw, 48px) clamp(22px, 3vw, 48px) 0 0;
+  box-shadow: 0 -30px 60px -20px rgb(11 27 46 / 0.45);
+}
+
+/* Wipes up from the bottom edge once .is-in is added. */
+.reveal-wipe {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.4s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.reveal-wipe.is-in {
+  clip-path: inset(0 0 0 0);
+}
+
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.35s var(--ease-out-expo);
+  padding-bottom: 2px;
+}
+.link-underline:hover {
+  background-size: 100% 1.5px;
+}
+
+.loader-corner {
+  position: absolute;
+  margin: 0;
+  font-size: clamp(11px, 0.95vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  animation: fade-in 0.6s ease both;
+}
+
+.loader-polaroid {
+  animation: deal-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.loader-word {
+  animation: word-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18vh) scale(0.9);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}
+
+/* Masking tape strip for taped-on photos. */
+.tape {
+  background: linear-gradient(rgb(222 196 152 / 0.94), rgb(206 178 132 / 0.94));
+  clip-path: polygon(0 4%, 4% 0, 9% 6%, 15% 0, 100% 0, 98% 30%, 100% 60%, 97% 100%, 0 100%, 2% 70%, 0 40%);
+}
+
+.postcard {
+  background: #fff;
+  padding: 3.5% 3.5% 0;
+  box-shadow: 0 30px 60px -24px rgb(11 27 46 / 0.45);
+}
+.postcard figcaption {
+  padding: 0.9em 0.2em 1.1em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(14px, 1.1vw, 18px);
+  color: var(--color-ink-soft);
+}
+
+/* Fine film grain over flat colour fields. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
 }
