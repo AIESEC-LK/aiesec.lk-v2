@@ -22,7 +22,7 @@ export const navGroups = [
   {
     label: "Come to Sri Lanka",
     items: [
-      { href: "/sincerely-sri-lankan", label: "Sincerely Sri Lankan", note: "Our home for international youth" },
+      { href: "/sincerely-sri-lankan", label: "Come to Sri Lanka", note: "For international youth" },
       { href: "/sincerely-sri-lankan#volunteer", label: "Volunteer in Sri Lanka", note: "iGV search tool" },
       { href: "/sincerely-sri-lankan#intern", label: "Intern in Sri Lanka", note: "iGT search tool" },
     ],
@@ -37,17 +37,12 @@ export const navGroups = [
   },
 ] as const;
 
-export const navLinks = [
-  { href: "/#programmes", label: "Go abroad" },
-  { href: "/sincerely-sri-lankan", label: "Come to Sri Lanka" },
-  { href: "/#chapters", label: "Chapters" },
-  { href: "/#partners", label: "Partners" },
-  { href: "/#contact", label: "Contact" },
-] as const;
-
 export const vision = {
   lead: "Walk into the unknown.",
   payoff: "Unlock the growth.",
 } as const;
 
-export const photoCredit = "Photography by Damsith Munasinghe, National Showcasing Team";
+export const credits = {
+  photography: "Photography by the National Showcasing Team (NST)",
+  build: "Built by MCP, CXO & IM 26.27",
+} as const;
