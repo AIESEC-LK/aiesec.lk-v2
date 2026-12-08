@@ -3,13 +3,13 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { albumPhotos as a, spotlightPhotos as s, type PhotoAsset } from "@/constants/photos";
+import { albumPhotos as a, featurePhotos as f, type PhotoAsset } from "@/constants/photos";
 import { links } from "@/constants/site";
 import { Photo } from "@/components/home/Photo";
 
 const flyers: PhotoAsset[] = [
-  s.greenJerseyDance, a.cheer, s.mcTeamPortrait, a.selfieCrowd, s.rajarataLineDance, a.stageDance,
-  s.imTrioLaptop, a.walkingTogether, s.dinukaSession, a.courtyardCrowd, s.threeFriends, a.whiteShirtDance,
+  a.cheer, a.selfieCrowd, a.stageDance, a.walkingTogether, a.courtyardCrowd, a.whiteShirtDance,
+  a.greenDance, a.greenJerseys, a.purpleLight, a.redCrowd, a.danceSmile, a.phoneHuddle,
 ];
 
 /** Finale: the photos fly past like a tunnel, then the page hands over to the reader. */
@@ -22,7 +22,7 @@ export function TakeFlight() {
   const headScale = useTransform(p, [0.05, 0.58], [0.9, 1.15]);
   const ctaOpacity = useTransform(p, [0.62, 0.72], [0, 1]);
   const ctaY = useTransform(p, [0.62, 0.72], ["30%", "0%"]);
-  const dim = useTransform(p, [0.55, 0.7], [0, 1]);
+  const dim = useTransform(p, [0.52, 0.66], [0, 1]);
 
   if (reduce) return <Finale />;
 
@@ -32,7 +32,10 @@ export function TakeFlight() {
         {flyers.map((photo, i) => (
           <Flyer key={photo.name} photo={photo} index={i} progress={p} />
         ))}
-        <motion.div aria-hidden style={{ opacity: dim }} className="absolute inset-0 bg-ink/85" />
+        <motion.div aria-hidden style={{ opacity: dim }} className="absolute inset-0">
+          <Photo photo={f.sessionFloor} sizes="100vw" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_27_46/0.55),rgb(11_27_46/0.8))]" />
+        </motion.div>
 
         <motion.h2
           id="flight-heading"

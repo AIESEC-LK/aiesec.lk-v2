@@ -2,14 +2,14 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { spotlightPhotos as s, type PhotoAsset } from "@/constants/photos";
+import { albumPhotos as a, spotlightPhotos as s, type PhotoAsset } from "@/constants/photos";
 import { Photo } from "@/components/home/Photo";
 
 const reasons: { word: string; note: string; photo: PhotoAsset; tilt: number }[] = [
-  { word: "Self-aware", note: "know what you stand for, and why", photo: s.dinukaSession, tilt: -4 },
-  { word: "Solution-oriented", note: "see a problem, move first", photo: s.rajarataLineDance, tilt: 5 },
+  { word: "Self-aware", note: "know what you stand for, and why", photo: s.speakerProfile, tilt: -4 },
+  { word: "Solution-oriented", note: "see a problem, move first", photo: a.stickyNotes, tilt: 5 },
   { word: "World citizen", note: "at home in any culture", photo: s.micConversation, tilt: -3 },
-  { word: "Empowering others", note: "lift the people around you", photo: s.speakerProfile, tilt: 4 },
+  { word: "Empowering others", note: "lift the people around you", photo: s.rajarataLineDance, tilt: 4 },
 ];
 
 /** A pinned blue world: the four qualities of the AIESEC leadership model travel sideways, letter by letter. */

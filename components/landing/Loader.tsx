@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { spotlightPhotos as s } from "@/constants/photos";
+import { albumPhotos as a, spotlightPhotos as s } from "@/constants/photos";
 import { Photo } from "@/components/home/Photo";
 
 const greetings = [
@@ -9,7 +9,7 @@ const greetings = [
   { lang: "Tamil", word: "Vaṇakkam" },
   { lang: "English", word: "Hello" },
 ];
-const stack = [s.mcTeamPortrait, s.delegateBraids, s.greenJerseyDance, s.threeFriends, s.outdoorLaughter];
+const stack = [s.mcTeamPortrait, a.greenTeam, a.maroonTeam, a.teamPose, a.threeDelegates];
 const DURATION = 2600;
 
 /**

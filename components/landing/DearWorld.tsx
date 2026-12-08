@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { albumPhotos as a, spotlightPhotos as s } from "@/constants/photos";
+import { albumPhotos as a } from "@/constants/photos";
 import { links } from "@/constants/site";
 import { Photo } from "@/components/home/Photo";
 
@@ -64,7 +64,7 @@ export function DearWorld() {
 
         <div className="relative min-h-[560px] lg:col-span-5">
           <motion.figure style={{ y: cardA, rotate: -5 }} className="postcard absolute left-0 top-4 w-[78%]">
-            <Photo photo={s.delegateBraids} sizes="(min-width: 1024px) 34vw, 78vw" className="aspect-[4/3] w-full object-cover" />
+            <Photo photo={a.delegateFilming} sizes="(min-width: 1024px) 34vw, 78vw" className="aspect-[4/3] w-full object-cover" />
             <figcaption>Greetings from the island</figcaption>
           </motion.figure>
           <motion.figure style={{ y: cardB, rotate: 6 }} className="postcard absolute bottom-0 right-0 w-[64%]">
