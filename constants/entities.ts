@@ -28,7 +28,7 @@ export const entities = [
     logo: "/assets/images/entities/Sri Lanka Institute of Information Technology-min.png",
   },
   {
-    name: "General Sir John Kotelawala Defense University",
+    name: "General Sir John Kotelawala Defence University",
     logo: "/assets/images/entities/General Sir John Kotelawala Defense University-min.png",
   },
   {
@@ -64,14 +64,6 @@ export const entities = [
     logo: "/assets/images/entities/KIU.png",
   },
   {
-    name: " ",
-    logo: "/assets/images/entities/Empty.png",
-  },
-  {
-    name: " ",
-    logo: "/assets/images/entities/Empty.png",
-  },
-  {
     name: "University of Vavuniya",
     logo: "/assets/images/entities/University-of-Vavuniya-Logo.png",
   },
@@ -80,7 +72,7 @@ export const entities = [
     logo: "/assets/images/entities/Jaffna.png",
   },
   {
-    name: "University of Eastern University, Sri Lanka",
+    name: "Eastern University, Sri Lanka",
     logo: "/assets/images/entities/EUSL.png",
   },
   {
@@ -88,7 +80,7 @@ export const entities = [
     logo: "/assets/images/entities/SLTC.webp",
   },
   {
-    name: "Cinec Campus",
+    name: "CINEC Campus",
     logo: "/assets/images/entities/cinec-logo.png",
   },
 ];
