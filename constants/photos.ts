@@ -1,0 +1,69 @@
+export type PhotoAsset = {
+  /** File stem in public/photos, served as <name>-<width>.webp. */
+  name: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+const spotlight = (name: string, alt: string): PhotoAsset => ({ name, width: 2000, height: 1165, alt });
+const nlds = (name: string, alt: string, height = 746): PhotoAsset => ({
+  name: `nlds-${name}`,
+  width: 1280,
+  height,
+  alt,
+});
+
+/** Hand-picked NLDS 2026 photographs, given the most prominent placements. */
+export const spotlightPhotos = {
+  greenJerseyDance: spotlight("green-jersey-dance", "Delegates in green and cream jerseys dancing together at NLDS 2026"),
+  mcTeamPortrait: spotlight("mc-team-portrait", "Four members of the national team posing together in jerseys and varsity jackets"),
+  rajarataLineDance: spotlight("rajarata-line-dance", "A line of members in light blue shirts dancing in front of the stage"),
+  threeFriends: spotlight("three-friends", "Three members standing arm in arm in the conference hall"),
+  imTrioLaptop: spotlight("im-trio-laptop", "Three members laughing together around a laptop"),
+  speakerProfile: spotlight("speaker-profile", "A facilitator speaking into a microphone beside an expectations wall"),
+  showcaserShirt: spotlight("showcaser-shirt", "Black and white photo of a member whose shirt reads showcaser, like a normal person but cooler"),
+  akeshSpeaking: spotlight("akesh-speaking", "A member in a white shirt speaking into a microphone"),
+  dinukaSession: spotlight("dinuka-mcp-session", "The national president leading a session in front of a projected slide"),
+  micConversation: spotlight("mic-conversation", "Two delegates in conversation on the session floor, one holding a microphone"),
+  outdoorLaughter: spotlight("outdoor-laughter", "Members sharing a laugh outdoors between sessions"),
+  delegateBraids: spotlight("delegate-braids", "An international delegate with braided hair dancing among Sri Lankan members"),
+  wayambaLegacy: spotlight("wayamba-legacy", "Black and white photo of members from Wayamba University watching a film, their shirts reading Legacy"),
+} satisfies Record<string, PhotoAsset>;
+
+/** Wider NLDS 2026 album, used for the photo wall and supporting images. */
+export const albumPhotos = {
+  biggestFear: nlds("biggest-fear-session", "A speaker asking the room about their biggest fear for the future"),
+  cheer: nlds("cheer", "A team cheering on stage beneath a screen asking do we have NSBM"),
+  courtyardCrowd: nlds("courtyard-crowd", "Delegates streaming through the hotel courtyard"),
+  courtyardLaugh: nlds("courtyard-laugh", "Delegates laughing as they walk through the courtyard", 658),
+  courtyardWalk: nlds("courtyard-walk", "Members walking under the courtyard trees", 619),
+  danceSmile: nlds("dance-smile", "A delegate smiling mid-dance"),
+  dareToDream: nlds("dare-to-dream", "The back of a shirt reading dare to dream, dare to imagine"),
+  delegateFilming: nlds("delegate-filming", "An international delegate filming the session on her phone"),
+  greenDance: nlds("green-dance", "Members in striped jerseys dancing in front of the screen"),
+  greenJerseys: nlds("green-jerseys", "A crowd of members in green striped jerseys dancing"),
+  greenTeam: nlds("green-team", "A team in green shirts posing together"),
+  handsUp: nlds("hands-up", "Delegates with their hands in the air during an energiser"),
+  igniteShirt: nlds("ignite-shirt", "A shirt reading ignite the leader within"),
+  maroonTeam: nlds("maroon-team", "A team in maroon shirts posing together"),
+  outdoorChat: nlds("outdoor-chat", "Members chatting outside the hall"),
+  phoneHuddle: nlds("phone-huddle", "Three delegates huddled over a phone"),
+  purpleLight: nlds("purple-light-crowd", "The crowd in purple stage light"),
+  redCrowd: nlds("red-crowd", "Delegates in red seated on the floor"),
+  redShirtSmile: nlds("red-shirt-smile", "A delegate in a red shirt smiling at the camera", 767),
+  selfieCrowd: nlds("selfie-crowd", "A delegate taking a selfie with the whole room behind him"),
+  silverJacket: nlds("silver-jacket", "A performer in a silver jacket pointing at the crowd"),
+  smilingTrio: nlds("smiling-trio", "Three delegates smiling on the session floor"),
+  stageDance: nlds("stage-dance", "A team dancing on stage"),
+  stickyNotes: nlds("sticky-notes", "Delegates sticking notes on the expectations wall"),
+  teamPose: nlds("team-pose", "A group of members posing in jerseys and varsity jackets"),
+  threeDelegates: nlds("three-delegates", "Three delegates walking in the courtyard"),
+  threeFriendsRed: nlds("three-friends-red", "Three friends in red leaning in for a photo"),
+  twoFriends: nlds("two-friends", "Two friends in maroon shirts laughing"),
+  vietnamSpeaking: nlds("vietnam-delegate-speaking", "A delegate from AIESEC in Vietnam speaking to the room"),
+  vietnamDance: nlds("vietnam-delegates-dance", "Delegates from AIESEC in Vietnam dancing with Sri Lankan members"),
+  walkingHall: nlds("walking-hall", "Members walking through the hall"),
+  walkingTogether: nlds("walking-together", "Members walking together between sessions"),
+  whiteShirtDance: nlds("white-shirt-dance", "Delegates in white shirts dancing in a line"),
+} satisfies Record<string, PhotoAsset>;
