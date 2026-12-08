@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: base, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/sincerely-sri-lankan`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/partner-portal`, changeFrequency: "monthly", priority: 0.7 },
     ...partnerPages,
     { url: `${base}/privacy-and-cookie-policy`, changeFrequency: "yearly", priority: 0.2 },
