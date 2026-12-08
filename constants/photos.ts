@@ -78,3 +78,15 @@ export const albumPhotos = {
   walkingTogether: nlds("walking-together", "Members walking together between sessions"),
   whiteShirtDance: nlds("white-shirt-dance", "Delegates in white shirts dancing in a line"),
 } satisfies Record<string, PhotoAsset>;
+
+const world = (name: string, alt: string): PhotoAsset => ({ name, width: 1280, height: 854, alt });
+
+/** Asia Pacific Summit 2023 and NatCon 2023, hosted in Sri Lanka (AIESEC in Sri Lanka on Flickr). */
+export const worldPhotos = {
+  arrival: world("world-arrival", "An international delegate being welcomed with a garland by a host in a sari as the bus arrives"),
+  dance: world("world-dance", "Delegates from across Asia Pacific dancing together at the Asia Pacific Summit in Sri Lanka"),
+  globalVillage: world("global-village", "Delegates in kimonos laughing together at the Global Village"),
+  globalVillageTable: world("global-village-table", "Delegates sharing food and gifts from home at a Global Village table"),
+  apacGroup: world("apac-group", "A large group of Sri Lankan and international delegates posing with flags"),
+  natconDance: world("natcon-dance", "Members in purple shirts dancing at the national conference"),
+} satisfies Record<string, PhotoAsset>;
