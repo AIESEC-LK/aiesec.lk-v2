@@ -62,9 +62,12 @@ export function generateStaticParams() {
     }));
 }
 
-export function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const partner = [...nationalPartners, ...globalPartners].find((p) => p.slug === slug);
   return {
-    title: `Partner | AIESEC in Sri Lanka`,
-    description: "Partner details page",
+    title: partner ? partner.name : "Partner",
+    description:
+      partner?.description || `Opportunities with ${partner?.name ?? "our partners"} through AIESEC in Sri Lanka.`,
   };
 }
