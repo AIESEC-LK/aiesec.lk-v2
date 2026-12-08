@@ -62,7 +62,7 @@ export default function Footer() {
             />
             <p className="mt-6 max-w-md text-[15px] leading-relaxed text-white/70">
               AIESEC is a global platform for young people to develop their leadership potential through
-              international internships and volunteer opportunities. Founded in 1948 and present in 110+ countries
+              international internships and volunteer opportunities. Founded in 1948 and present in 100+ countries
               and territories, AIESEC is a non-governmental, not-for-profit organisation run entirely by youth, for
               youth. AIESEC in Sri Lanka was established in 1995 as a member of AIESEC International.
             </p>
@@ -131,7 +131,11 @@ export default function Footer() {
         <div className="grid gap-3 border-t border-white/15 py-8 text-sm text-white/60 md:grid-cols-3 md:items-center">
           <p>&copy; {new Date().getFullYear()} AIESEC in Sri Lanka. All rights reserved.</p>
           <p className="md:text-center">{credits.photography}</p>
-          <p className="md:text-right">{credits.build}</p>
+          <p className="md:text-right">
+            <a href={credits.buildUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+              {credits.build}
+            </a>
+          </p>
         </div>
       </div>
     </footer>

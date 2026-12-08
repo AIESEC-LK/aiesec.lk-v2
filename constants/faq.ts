@@ -12,7 +12,7 @@ export const faqs = [
   {
     question: "What are the exchange programs?",
     answer:
-      "AIESEC offers three types of exchanges: Global Volunteer (volunteer projects), Global Talent (professional internships), and Global Teacher (teaching opportunities). All programs are available in 110+ countries.",
+      "AIESEC offers three types of exchanges: Global Volunteer (volunteer projects), Global Talent (professional internships), and Global Teacher (teaching opportunities). All programs are available in 100+ countries.",
   },
   {
     question: "How can my company partner with AIESEC?",
