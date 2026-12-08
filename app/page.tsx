@@ -1,40 +1,33 @@
-import OurPartners from "@/components/OurPartners/OurPartners";
-import FAQ from "@/components/FAQ/FAQ";
-import Contact from "@/components/Contact/Contact";
-import Footer from "@/components/Footer/Footer";
-import OurStory from "@/components/OurStory/OurStory";
-
-import { Entities } from "@/components/Entities/Entities";
-import { ExploreOpportunities } from "@/components/ExploreOpportunities/ExploreOpportunities";
-import { OpportunitiesForPartners } from "@/components/OpportunitiesForPartners/OpportunitiesForPartners";
 import Navigation from "@/components/Navigation/Navigation";
-import { Hero } from "@/components/Hero/Hero";
-import { About } from "@/components/About/About";
+import Footer from "@/components/Footer/Footer";
+import { Hero } from "@/components/home/Hero";
+import { VisionStory } from "@/components/home/VisionStory";
+import { Impact } from "@/components/home/Impact";
+import { Programmes } from "@/components/home/Programmes";
+import { Experience } from "@/components/home/Experience";
+import { Chapters } from "@/components/home/Chapters";
+import { PhotoWall } from "@/components/home/PhotoWall";
+import { Partners } from "@/components/home/Partners";
+import { Faq } from "@/components/home/Faq";
+import { Contact } from "@/components/home/Contact";
+
 export default function Home() {
   return (
-    <div >
-      <Navigation />
-      <Hero />
-      <div className="relative">
-
-     
-
-          <OurStory />
-       
-      </div>
-
-
-      <div className=" mt-[475px] sm:mt-[300px] lg:mt-[250px]">
-        <Entities />
-      </div>
-      <ExploreOpportunities />
-      <OpportunitiesForPartners />
-      <OurPartners />
-      <FAQ />
-      <Contact />
-
-
+    <>
+      <Navigation overlay />
+      <main>
+        <Hero />
+        <VisionStory />
+        <Impact />
+        <Programmes />
+        <Experience />
+        <Chapters />
+        <PhotoWall />
+        <Partners />
+        <Faq />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }
