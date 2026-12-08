@@ -47,12 +47,12 @@ export function FirstSteps() {
           className="absolute left-1/2 top-1/2 z-20 w-[min(860px,88vw)] -translate-x-1/2 -translate-y-1/2 text-center"
         >
           <h2 id="steps-heading" className="font-serif text-[clamp(34px,4.4vw,78px)] leading-[1.04] tracking-[-0.012em]">
-            One national team. <em className="text-blue">Every corner of the island.</em>
+            From campus to the world. <em className="text-blue">And the world to campus.</em>
           </h2>
           <p className="mx-auto mt-[4vh] max-w-[38em] font-serif text-[clamp(18px,1.5vw,26px)] leading-normal text-ink/80">
-            AIESEC in Sri Lanka is the national body of AIESEC on the island. Since 1995 our national
-            committee has backed university chapters from Jaffna to Ruhuna, so any student who joins can run
-            a team, cross a border and bring the world home.
+            Join a chapter at your university and you could be leading a team by your second semester. Then
+            cross a border: every year our members head out on exchange, and young people from across the
+            world come to live, work and volunteer on the island.
           </p>
         </motion.div>
 
@@ -102,7 +102,7 @@ function StaticSteps() {
   return (
     <section aria-labelledby="steps-heading" className="bg-paper px-[var(--gutter)] py-24 text-ink">
       <h2 id="steps-heading" className="max-w-4xl font-serif text-[clamp(2.2rem,4.4vw,4.8rem)] leading-tight">
-        One national team. <em className="text-blue">Every corner of the island.</em>
+        From campus to the world. <em className="text-blue">And the world to campus.</em>
       </h2>
       <dl className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {beats.map((b) => (

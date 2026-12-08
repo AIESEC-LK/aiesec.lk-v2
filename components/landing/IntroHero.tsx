@@ -10,7 +10,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { spotlightPhotos as s, type PhotoAsset } from "@/constants/photos";
+import { spotlightPhotos as s, worldPhotos as w, type PhotoAsset } from "@/constants/photos";
 import { Photo } from "@/components/home/Photo";
 import { entities } from "@/constants/entities";
 
@@ -23,17 +23,17 @@ const layouts: Record<"wide" | "narrow", { video: Rect; card: Rect; tiles: Tile[
     card: { top: 13, left: 3, width: 31, height: 75 },
     video: { top: 13, left: 35.5, width: 35.5, height: 75 },
     tiles: [
-      { photo: s.greenJerseyDance, top: 13, left: 72.5, width: 24.5, height: 29, drift: [40, -30], delay: 0.15 },
+      { photo: w.arrival, top: 13, left: 72.5, width: 24.5, height: 29, drift: [40, -30], delay: 0.15 },
       { photo: s.delegateBraids, top: 44, left: 72.5, width: 11.5, height: 44, drift: [30, 40], delay: 0.3 },
-      { photo: s.imTrioLaptop, top: 44, left: 85.5, width: 11.5, height: 21, drift: [60, 10], delay: 0.4 },
-      { photo: s.showcaserShirt, top: 67, left: 85.5, width: 11.5, height: 21, drift: [50, 50], delay: 0.5 },
+      { photo: w.globalVillage, top: 44, left: 85.5, width: 11.5, height: 21, drift: [60, 10], delay: 0.4 },
+      { photo: w.dance, top: 67, left: 85.5, width: 11.5, height: 21, drift: [50, 50], delay: 0.5 },
     ],
   },
   narrow: {
     card: { top: 9, left: 4, width: 92, height: 51 },
     video: { top: 62, left: 4, width: 60, height: 27 },
     tiles: [
-      { photo: s.greenJerseyDance, top: 62, left: 66, width: 30, height: 13, drift: [50, -10], delay: 0.2 },
+      { photo: w.arrival, top: 62, left: 66, width: 30, height: 13, drift: [50, -10], delay: 0.2 },
       { photo: s.delegateBraids, top: 77, left: 66, width: 30, height: 12, drift: [50, 20], delay: 0.35 },
     ],
   },
@@ -121,7 +121,7 @@ export function IntroHero() {
             revealed ? "is-in" : ""
           }`}
         >
-          <p className="eyebrow text-white/80">National Committee &middot; Since 1995</p>
+          <p className="eyebrow text-white/80">Youth leadership &middot; since 1948</p>
           <h1 className="mt-3 font-serif text-[min(19vw,9.5vh)] italic leading-[0.84] tracking-[-0.035em] min-[900px]:mt-5 min-[900px]:text-[min(7vw,13vh)]">
             <span className="block">AIESEC</span>
             <span className="block not-italic font-display font-black uppercase [font-stretch:68%] tracking-[-0.01em]">
@@ -129,8 +129,8 @@ export function IntroHero() {
             </span>
           </h1>
           <p className="mt-4 max-w-[30em] text-[15px] leading-relaxed text-white/90 max-[899px]:hidden min-[900px]:text-[clamp(15px,1.1vw,18px)]">
-            The national home of the world&apos;s largest youth-run organisation. One national team and{" "}
-            {entities.length} university chapters, run entirely by students.
+            Live abroad, lead at home and make friends in every time zone. The world&apos;s largest youth-led
+            organisation starts here, on your campus.
           </p>
           <dl className="mt-auto grid grid-cols-3 border-t border-white/25 pt-4">
             {stats.map((stat) => (
@@ -167,11 +167,11 @@ export function IntroHero() {
           style={{ opacity: payOpacity, y: payY }}
           className="pointer-events-none absolute inset-x-0 top-1/2 z-30 -translate-y-1/2 px-[var(--gutter)] text-center text-white"
         >
-          <p className="eyebrow mb-5 text-white/75">Our vision, term 26.27</p>
+          <p className="eyebrow mb-5 text-white/75">Six weeks abroad. A different you.</p>
           <p className="font-display text-[min(15vw,19vh)] font-black uppercase leading-[0.82] tracking-[-0.01em] [font-stretch:68%]">
-            Unlock the
+            Come back
             <br />
-            <span className="font-serif font-normal normal-case italic tracking-[-0.03em] text-sun">growth.</span>
+            <span className="font-serif font-normal normal-case italic tracking-[-0.03em] text-sun">changed.</span>
           </p>
         </motion.div>
 
@@ -265,10 +265,10 @@ function StaticHero() {
         <div className="absolute inset-0 bg-ink/55" />
       </div>
       <div className="relative mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-[var(--gutter)] pb-16 pt-32">
-        <p className="eyebrow text-white/80">National Committee &middot; Since 1995</p>
+        <p className="eyebrow text-white/80">Youth leadership &middot; since 1948</p>
         <h1 className="mt-4 font-serif text-[clamp(3.5rem,10vw,9rem)] italic leading-[0.86]">AIESEC in Sri Lanka</h1>
         <p className="mt-8 font-display text-[clamp(2rem,6vw,5rem)] font-black uppercase leading-[0.9] [font-stretch:68%]">
-          Walk into the unknown. Unlock the growth.
+          Walk into the unknown. Come back changed.
         </p>
       </div>
     </section>

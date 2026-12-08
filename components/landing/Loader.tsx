@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { albumPhotos as a, spotlightPhotos as s } from "@/constants/photos";
+import { albumPhotos as a, worldPhotos as w } from "@/constants/photos";
 import { Photo } from "@/components/home/Photo";
 
 const greetings = [
@@ -9,7 +9,7 @@ const greetings = [
   { lang: "Tamil", word: "Vaṇakkam" },
   { lang: "English", word: "Hello" },
 ];
-const stack = [s.mcTeamPortrait, a.greenTeam, a.maroonTeam, a.teamPose, a.threeDelegates];
+const stack = [w.globalVillageTable, a.greenTeam, a.maroonTeam, a.teamPose, a.threeDelegates];
 const DURATION = 2600;
 
 /**
@@ -61,7 +61,7 @@ export function Loader() {
     >
       <p className="loader-corner left-[clamp(16px,3vw,44px)] top-[clamp(18px,3vw,40px)]">AIESEC in Sri Lanka</p>
       <p className="loader-corner right-[clamp(16px,3vw,44px)] top-[clamp(18px,3vw,40px)] text-right">
-        National Committee
+        Youth leadership
       </p>
       <p className="loader-corner bottom-[clamp(22px,3.4vw,48px)] right-[clamp(16px,3vw,44px)] text-right">
         21 chapters

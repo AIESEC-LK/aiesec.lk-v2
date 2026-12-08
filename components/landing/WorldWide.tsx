@@ -2,11 +2,12 @@
 
 import { useRef } from "react";
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { spotlightPhotos as s } from "@/constants/photos";
+import Link from "next/link";
+import { worldPhotos as w } from "@/constants/photos";
 import { Photo } from "@/components/home/Photo";
 
-/** One big frame for the national committee: the photo opens to full bleed, then the copy lands on it. */
-export function NationalTeam() {
+/** One big frame of the network: the photo opens to full bleed, then the copy lands on it. */
+export function WorldWide() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -27,8 +28,8 @@ export function NationalTeam() {
 
   if (reduce) {
     return (
-      <section aria-labelledby="team-heading" className="relative overflow-hidden bg-ink text-white">
-        <Photo photo={s.dinukaSession} sizes="100vw" className="absolute inset-0 h-full w-full object-cover object-[38%_center]" />
+      <section aria-labelledby="world-heading" className="relative overflow-hidden bg-ink text-white">
+        <Photo photo={w.apacGroup} sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(11_27_46/0.2),rgb(11_27_46/0.85))]" />
         <div className="relative px-[var(--gutter)] py-32">{copy}</div>
       </section>
@@ -36,15 +37,11 @@ export function NationalTeam() {
   }
 
   return (
-    <section ref={ref} aria-labelledby="team-heading" className="sheet relative z-[15] -mt-[100vh] h-[320vh] bg-paper">
+    <section ref={ref} aria-labelledby="world-heading" className="sheet relative z-[15] -mt-[100vh] h-[320vh] bg-paper">
       <motion.div style={{ scale: frameScale, borderRadius: frameRadius }} className="sticky top-0 h-[100svh] overflow-hidden bg-paper">
         <motion.div style={{ clipPath }} className="absolute inset-0 overflow-hidden bg-ink">
           <motion.div style={{ scale: photoScale }} className="h-full w-full">
-            <Photo
-              photo={s.dinukaSession}
-              sizes="100vw"
-              className="h-full w-full object-cover object-[38%_center]"
-            />
+            <Photo photo={w.apacGroup} sizes="100vw" className="h-full w-full object-cover object-[30%_center]" />
           </motion.div>
           <motion.div
             aria-hidden
@@ -67,19 +64,24 @@ export function NationalTeam() {
 function Copy() {
   return (
     <div className="max-w-[34rem] md:mr-[2vw]">
-      <p className="eyebrow text-white/75">National Committee &middot; Term 26.27</p>
-      <h2 id="team-heading" className="mt-5 font-display text-[clamp(3rem,7vw,7.5rem)] font-black uppercase leading-[0.82] [font-stretch:68%]">
-        Run by students.
-        <span className="block font-serif font-normal normal-case italic tracking-[-0.03em] text-sun">Built for the island.</span>
+      <p className="eyebrow text-white/75">100+ countries &middot; one network</p>
+      <h2 id="world-heading" className="mt-5 font-display text-[clamp(3rem,7vw,7.5rem)] font-black uppercase leading-[0.82] [font-stretch:68%]">
+        Borders are
+        <span className="block font-serif font-normal normal-case italic tracking-[-0.03em] text-sun">just lines.</span>
       </h2>
       <p className="mt-7 max-w-[30em] text-[clamp(16px,1.25vw,19px)] leading-relaxed text-white/85">
-        Every term a national committee of students takes the lead: setting the direction, backing every chapter
-        and opening doors with partners across the country. Young people
-        trusting young people.
+        Every year young people from across the world land in Sri Lanka to volunteer and intern, and our
+        members fly out to do the same. Different passports, the same late nights, friends in every time zone.
       </p>
-      <p className="mt-8 border-l-2 border-sun pl-4 text-sm text-white/75">
-        <span className="font-bold text-white">Dinuka</span>, Member Committee President 26.27
-      </p>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <Link href="/#programmes" className="rounded-full bg-white px-6 py-3.5 font-bold text-ink transition-transform hover:-translate-y-0.5">
+          Go abroad
+        </Link>
+        <Link href="/sincerely-sri-lankan" className="rounded-full px-6 py-3.5 font-bold ring-1 ring-white/60 transition-colors hover:bg-white/10">
+          Come to Sri Lanka
+        </Link>
+      </div>
+      <p className="mt-8 border-l-2 border-sun pl-4 text-sm text-white/75">Asia Pacific Summit 2023, hosted in Sri Lanka</p>
     </div>
   );
 }

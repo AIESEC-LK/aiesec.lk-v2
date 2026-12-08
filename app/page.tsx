@@ -4,7 +4,7 @@ import { SmoothScroll } from "@/components/landing/SmoothScroll";
 import { Loader } from "@/components/landing/Loader";
 import { IntroHero } from "@/components/landing/IntroHero";
 import { WhyWeExist } from "@/components/landing/WhyWeExist";
-import { NationalTeam } from "@/components/landing/NationalTeam";
+import { WorldWide } from "@/components/landing/WorldWide";
 import { ProgrammeDeck } from "@/components/landing/ProgrammeDeck";
 import { FirstSteps } from "@/components/landing/FirstSteps";
 import { DearWorld } from "@/components/landing/DearWorld";
@@ -23,7 +23,7 @@ export default function Home() {
       <main>
         <IntroHero />
         <WhyWeExist />
-        <NationalTeam />
+        <WorldWide />
         <ProgrammeDeck />
         <FirstSteps />
         <DearWorld />
