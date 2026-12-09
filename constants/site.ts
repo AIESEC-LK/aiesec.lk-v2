@@ -2,19 +2,18 @@ export const links = {
   signup: "https://signup.aiesec.lk",
   apply: "https://apply.aiesec.lk",
   aiesecOrg: "https://aiesec.org",
-  /**
-   * Opportunity search tools for international applicants (iCX).
-   * Placeholder: point these at the national iGV and iGT search tools.
-   */
-  igvSearch: "https://aiesec.org/search",
-  igtSearch: "https://aiesec.org/search",
+  /** Sincerely Sri Lankan, our site for international youth coming to the island (iCX). */
+  sincerely: "https://sincerely.aiesec.lk",
+  /** The iGV and iGT search tool on Sincerely Sri Lankan; visitors pick the programme there. */
+  igvSearch: "https://sincerely.aiesec.lk/search-tool",
+  igtSearch: "https://sincerely.aiesec.lk/search-tool",
 } as const;
 
 export const navGroups = [
   {
     label: "Go abroad",
     items: [
-      { href: "/#programmes", label: "Global Volunteer", note: "Volunteer abroad, 6 to 8 weeks" },
+      { href: "/#programmes", label: "Global Volunteer", note: "Volunteer abroad, 4 or 6 weeks" },
       { href: "/#programmes", label: "Global Talent", note: "Intern abroad" },
       { href: "/#programmes", label: "Global Teacher", note: "Teach abroad" },
     ],
@@ -23,8 +22,8 @@ export const navGroups = [
     label: "Come to Sri Lanka",
     items: [
       { href: "/sincerely-sri-lankan", label: "Come to Sri Lanka", note: "For international youth" },
-      { href: "/sincerely-sri-lankan#volunteer", label: "Volunteer in Sri Lanka", note: "iGV search tool" },
-      { href: "/sincerely-sri-lankan#intern", label: "Intern in Sri Lanka", note: "iGT search tool" },
+      { href: "https://sincerely.aiesec.lk/search-tool", label: "Volunteer in Sri Lanka", note: "iGV search tool" },
+      { href: "https://sincerely.aiesec.lk/search-tool", label: "Intern in Sri Lanka", note: "iGT search tool" },
     ],
   },
   {

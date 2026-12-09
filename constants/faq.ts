@@ -27,6 +27,6 @@ export const faqs = [
   {
     question: "What is the duration of exchange programs?",
     answer:
-      "Exchange programs typically range from 6 weeks to 18 months, depending on the program type. Global Volunteer projects are usually 6-8 weeks, while Global Talent internships can be 6-18 months.",
+      "Exchange programs typically range from 4 weeks to 18 months, depending on the program type. Global Volunteer projects run for 4 or 6 weeks, while Global Talent internships can be 6-18 months.",
   },
 ];

@@ -9,7 +9,7 @@ import { links } from "@/constants/site";
 
 const title = "Sincerely Sri Lankan";
 const description =
-  "Volunteer or intern in Sri Lanka with AIESEC. Find an iGV project or iGT internship and spend six weeks to a year on the island.";
+  "Volunteer or intern in Sri Lanka with AIESEC. Find an iGV project or iGT internship and spend four weeks to a year on the island.";
 
 export const metadata: Metadata = {
   title,
@@ -30,7 +30,7 @@ const paths = [
     id: "volunteer",
     code: "iGV",
     name: "Volunteer in Sri Lanka",
-    length: "6 to 8 weeks",
+    length: "4 or 6 weeks",
     body: "Join a social project run with local partners: teaching, community work and the Sustainable Development Goals, side by side with Sri Lankan students.",
     href: links.igvSearch,
     cta: "Search volunteer projects",
@@ -85,7 +85,7 @@ export default function SincerelySriLankan() {
               <span className="block font-serif font-normal normal-case italic tracking-[-0.03em] text-sun">Sri Lankan.</span>
             </h1>
             <p className="mt-8 max-w-[34em] text-lg text-white/85 md:text-xl">
-              Volunteer or intern on the island for six weeks or more. Real work, friends who know the island, and
+              Volunteer or intern on the island for four weeks or more. Real work, friends who know the island, and
               a country you will keep coming back to.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
@@ -107,7 +107,7 @@ export default function SincerelySriLankan() {
               </h2>
               <div className="mt-10 max-w-[34em] space-y-5 font-serif text-[clamp(19px,1.6vw,26px)] leading-normal text-ink/85">
                 <p>
-                  Come for six weeks, or for a year. We&apos;ll meet you when you land, help you settle in, and hand
+                  Come for four weeks, six, or a whole year. We&apos;ll meet you when you land, help you settle in, and hand
                   you work that matters here.
                 </p>
                 <p>

@@ -1,4 +1,4 @@
-import { albumPhotos, featurePhotos, type PhotoAsset } from "./photos";
+import { albumPhotos, featurePhotos, islandPhotos, type PhotoAsset } from "./photos";
 import { links } from "./site";
 
 export type Programme = {
@@ -24,8 +24,8 @@ export const programmes: Programme[] = [
     direction: "Outgoing",
     color: "#f85a40",
     pitch: "Volunteer abroad",
-    detail: "Six to eight weeks on a social project tied to the UN Sustainable Development Goals, living with a host community.",
-    duration: "6 to 8 weeks",
+    detail: "Four or six weeks on a social project tied to the UN Sustainable Development Goals, living with a host community.",
+    duration: "4 or 6 weeks",
     href: links.signup,
     cta: "Sign up",
     photo: featurePhotos.ogvGreenTeam,
@@ -64,10 +64,10 @@ export const programmes: Programme[] = [
     color: "#037ef3",
     pitch: "Volunteer in Sri Lanka",
     detail: "Join a community project on the island, hosted by local members who will show you the Sri Lanka visitors never see.",
-    duration: "6 to 8 weeks",
-    href: "/sincerely-sri-lankan#volunteer",
+    duration: "4 or 6 weeks",
+    href: links.igvSearch,
     cta: "Search projects",
-    photo: featurePhotos.igvSilverJacket,
+    photo: islandPhotos.firstDayKoggala,
   },
   {
     id: "igt",
@@ -78,7 +78,7 @@ export const programmes: Programme[] = [
     pitch: "Intern in Sri Lanka",
     detail: "Work with Sri Lankan companies and our national partners, with arrival and visa support from our team.",
     duration: "6 to 18 months",
-    href: "/sincerely-sri-lankan#intern",
+    href: links.igtSearch,
     cta: "Search internships",
     photo: albumPhotos.vietnamSpeaking,
   },
