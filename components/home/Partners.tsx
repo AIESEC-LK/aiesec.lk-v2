@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { globalPartners, nationalPartners } from "@/constants/patners";
 import type { Partner } from "@/types/partner";
-import { islandPhotos as i, worldPhotos as w, type PhotoAsset } from "@/constants/photos";
+import { congressPhotos as c, islandPhotos as i, type PhotoAsset } from "@/constants/photos";
 import { Photo } from "./Photo";
 import { Reveal } from "./Reveal";
 
@@ -9,8 +9,8 @@ import { Reveal } from "./Reveal";
 const proof: { photo: PhotoAsset; label: string; span: string }[] = [
   { photo: i.firstDay, label: "International volunteers on day one", span: "md:col-span-5 md:row-span-2" },
   { photo: i.schoolVisit, label: "Community projects in schools", span: "md:col-span-4" },
-  { photo: w.apacGroup, label: "Delegates from across Asia Pacific", span: "md:col-span-3" },
-  { photo: w.globalVillage, label: "Events that fill a hall", span: "md:col-span-3" },
+  { photo: c.welcomeWalk, label: "Hosting AIESEC's International Congress 2025", span: "md:col-span-3" },
+  { photo: c.cheer, label: "Events that fill a hall", span: "md:col-span-3" },
   { photo: i.prepSeminar, label: "Trained, prepared participants", span: "md:col-span-4" },
 ];
 
@@ -29,7 +29,7 @@ const offers = [
 export function Partners() {
   return (
     <section id="partners" aria-labelledby="partners-heading" className="bg-white text-ink">
-      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36">
+      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-24">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="eyebrow text-blue">For organisations</p>
@@ -63,7 +63,7 @@ export function Partners() {
           </dl>
         </div>
 
-        <dl className="mt-16 grid grid-cols-3 border-y border-ink/15">
+        <dl className="mt-12 grid grid-cols-3 border-y border-ink/15">
           {reach.map((r) => (
             <div key={r.label} className="border-r border-ink/15 px-4 py-6 last:border-r-0 md:px-8">
               <dt className="sr-only">{r.label}</dt>
@@ -88,50 +88,72 @@ export function Partners() {
           ))}
         </ul>
 
-        <LogoGrid title="National partners" partners={nationalPartners} large />
-        <LogoGrid title="Global partners" partners={globalPartners} />
+        <PartnerWall />
       </div>
     </section>
   );
 }
 
-function LogoGrid({ title, partners, large = false }: { title: string; partners: Partner[]; large?: boolean }) {
+/** Interleave national and global partners so no group is ranked above the other. */
+function mixed(): Partner[] {
+  const out: Partner[] = [];
+  const n = Math.max(nationalPartners.length, globalPartners.length);
+  for (let k = 0; k < n; k++) {
+    if (globalPartners[k]) out.push(globalPartners[k]);
+    if (nationalPartners[k]) out.push(nationalPartners[k]);
+  }
+  return out;
+}
+
+/** Every partner on equal footing: three rows of logo cards drifting in alternating directions. */
+function PartnerWall() {
+  const all = mixed();
+  const rows = [0, 1, 2].map((r) => all.filter((_, k) => k % 3 === r));
   return (
-    <div className="mt-24">
-      <h3 className="eyebrow border-b border-ink/15 pb-4 text-ink-soft">{title}</h3>
-      <ul
-        className={`grid border-l border-ink/15 ${
-          large ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" : "grid-cols-3 sm:grid-cols-4 lg:grid-cols-6"
-        }`}
-      >
-        {partners.map((partner) => {
-          const logo = (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={partner.logo}
-              alt={partner.name}
-              loading="lazy"
-              className="h-[62%] w-[88%] object-contain"
-            />
-          );
-          const cell = `flex items-center justify-center border-b border-r border-ink/15 ${large ? "h-36" : "h-28"}`;
-          return (
-            <li key={partner.name}>
-              {partner.slug ? (
-                <Link
-                  href={`/partner/${partner.slug}`}
-                  className={`${cell} transition-colors hover:bg-paper`}
-                  title={`${partner.name}: opportunities and partnership`}
-                >
-                  {logo}
-                </Link>
-              ) : (
-                <div className={cell}>{logo}</div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+    <div className="relative mt-14 overflow-hidden rounded-[32px] bg-[radial-gradient(120%_140%_at_0%_0%,#e8f3ff_0%,#d6e9ff_45%,#fdf3dc_100%)] py-12 md:py-16">
+      <div className="flex flex-col items-center gap-2 px-6 text-center">
+        <p className="eyebrow text-blue">In good company</p>
+        <h3 className="font-friendly text-[clamp(1.6rem,3vw,2.6rem)] font-semibold tracking-[-0.02em] text-ink">
+          {all.length} organisations grow with us
+        </h3>
+        <p className="max-w-md text-ink-soft">In Sri Lanka and around the world. Tap a logo to see what we do together.</p>
+      </div>
+      <div className="partner-wall mt-10 space-y-4 [mask-image:linear-gradient(90deg,transparent,#000_7%,#000_93%,transparent)]">
+        {rows.map((row, r) => (
+          <div key={r} className="partner-row flex overflow-hidden">
+            <ul className={`marquee flex w-max shrink-0 gap-4 pr-4 ${r % 2 ? "marquee-reverse" : ""}`} style={{ animationDuration: `${55 + r * 12}s` }}>
+              {[...row, ...row].map((partner, k) => (
+                <li key={`${partner.name}-${k}`} aria-hidden={k >= row.length || undefined}>
+                  <LogoCard partner={partner} hidden={k >= row.length} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function LogoCard({ partner, hidden }: { partner: Partner; hidden: boolean }) {
+  const inner = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={partner.logo}
+      alt={hidden ? "" : partner.name}
+      loading="lazy"
+      className="max-h-[58%] max-w-[72%] object-contain transition-transform duration-500 group-hover:scale-110"
+    />
+  );
+  const cls =
+    "group grid h-24 w-44 place-items-center rounded-2xl bg-white shadow-[0_8px_24px_-16px_rgb(11_27_46/0.45)] ring-1 ring-ink/5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_30px_-18px_rgb(3_126_243/0.6)] md:h-28 md:w-52";
+  return partner.slug ? (
+    <Link href={`/partner/${partner.slug}`} className={cls} tabIndex={hidden ? -1 : undefined} title={partner.name}>
+      {inner}
+    </Link>
+  ) : (
+    <div className={cls} title={partner.name}>
+      {inner}
     </div>
   );
 }
