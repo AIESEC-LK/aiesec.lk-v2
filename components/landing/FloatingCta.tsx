@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { GoAbroadButton, PartnerButton } from "./CtaButtons";
+import { scrollToTop } from "./SmoothScroll";
 
 /**
  * Keeps the two main calls to action within reach once the first screen has scrolled away,
@@ -42,6 +43,17 @@ export function FloatingCta() {
       <div className="flex items-center gap-2 rounded-full bg-white/85 p-2 pb-2.5 shadow-[0_18px_40px_-16px_rgb(11_27_46/0.45)] ring-1 ring-ink/10 backdrop-blur-md">
         <GoAbroadButton className="!text-[15px] max-[380px]:!pl-3.5" />
         <PartnerButton className="!text-[15px] max-[380px]:!pl-3.5" />
+        <button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Back to the top"
+          title="Back to the top"
+          className="group grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-paper text-ink ring-1 ring-ink/10 transition-colors hover:bg-white"
+        >
+          <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </button>
       </div>
     </div>
   );

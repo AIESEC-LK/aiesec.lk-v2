@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { contactInfo } from "@/constants/contact";
 import { links, credits } from "@/constants/site";
+import { BackToTopLink } from "@/components/landing/BackToTopLink";
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -129,7 +130,10 @@ export default function Footer() {
         </p>
 
         <div className="grid gap-3 border-t border-white/15 py-8 pb-24 text-sm text-white/60 md:grid-cols-3 md:items-center md:pb-8 md:pr-20">
-          <p>&copy; {new Date().getFullYear()} AIESEC in Sri Lanka. All rights reserved.</p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>&copy; {new Date().getFullYear()} AIESEC in Sri Lanka. All rights reserved.</span>
+            <BackToTopLink />
+          </p>
           <p className="md:text-center">
             <a href={credits.buildUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-white/85 hover:text-white hover:underline">
               {credits.build}
