@@ -40,7 +40,7 @@ export function WhyWeExist() {
     <section
       ref={ref}
       aria-labelledby="why-heading"
-      className="sheet relative z-10 -mt-[100vh] h-[600vh] bg-blue text-white"
+      className="sheet relative z-10 -mt-[100vh] h-[480vh] bg-blue text-white"
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div aria-hidden className="grain absolute inset-0 opacity-40" />

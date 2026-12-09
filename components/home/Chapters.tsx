@@ -6,7 +6,7 @@ import { EntitySlider } from "./EntitySlider";
 export function Chapters() {
   return (
     <section id="chapters" aria-labelledby="chapters-heading" className="overflow-hidden bg-paper text-ink">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-[var(--gutter)] pt-24 md:grid-cols-12 md:items-end md:pt-36">
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-[var(--gutter)] pt-24 md:grid-cols-12 md:items-end md:pt-24">
         <div className="md:col-span-7">
           <p className="eyebrow text-blue">Our entities &middot; {entities.length}</p>
           <Reveal>
@@ -37,7 +37,7 @@ export function Chapters() {
         ))}
       </ul>
 
-      <div className="mt-16 pb-24 md:mt-20 md:pb-36">
+      <div className="mt-10 pb-16 md:mt-12 md:pb-20">
         <EntitySlider />
       </div>
     </section>

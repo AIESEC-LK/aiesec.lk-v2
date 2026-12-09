@@ -3,7 +3,7 @@ import { faqs } from "@/constants/faq";
 export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-heading" className="bg-paper text-ink">
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-24 md:px-10 md:py-36 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-24 md:px-10 md:py-24 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="eyebrow text-blue">Questions</p>
           <h2 id="faq-heading" className="display mt-6 text-[clamp(3rem,5vw,5rem)]">

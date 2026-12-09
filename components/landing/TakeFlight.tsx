@@ -27,7 +27,7 @@ export function TakeFlight() {
   if (reduce) return <Finale />;
 
   return (
-    <section ref={ref} aria-labelledby="flight-heading" className="sheet relative z-50 -mt-[20vh] h-[500vh] bg-ink text-white">
+    <section ref={ref} aria-labelledby="flight-heading" className="sheet relative z-50 -mt-[20vh] h-[420vh] bg-ink text-white">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {flyers.map((photo, i) => (
           <Flyer key={photo.name} photo={photo} index={i} progress={p} />

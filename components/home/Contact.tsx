@@ -11,7 +11,7 @@ const socials = [
 export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="bg-blue text-white">
-      <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-24 md:px-10 md:py-36 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-24 md:px-10 md:py-24 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="eyebrow text-white/75">Contact</p>
           <h2 id="contact-heading" className="display mt-6 text-[clamp(3rem,6vw,6rem)]">

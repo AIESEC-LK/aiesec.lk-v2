@@ -36,7 +36,7 @@ export function FirstSteps() {
   if (reduce) return <StaticSteps />;
 
   return (
-    <section ref={ref} aria-labelledby="steps-heading" className="sheet relative z-30 -mt-[100vh] h-[700vh] bg-paper text-ink">
+    <section ref={ref} aria-labelledby="steps-heading" className="sheet relative z-30 -mt-[100vh] h-[560vh] bg-paper text-ink">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {floaters.map((f) => (
           <Floater key={f.photo.name} floater={f} progress={p} />
