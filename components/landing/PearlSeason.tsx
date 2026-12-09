@@ -52,9 +52,12 @@ export function PearlSeason() {
             onClick={() => setOpen(true)}
             aria-label="Something shiny is hiding here"
             title="Something shiny..."
-            className="group absolute bottom-[3%] left-[48%] z-30 grid h-11 w-11 place-items-center rounded-full max-lg:bottom-4 max-lg:left-auto max-lg:right-6"
+            className="pearl-beacon group absolute bottom-[3%] left-[48%] z-30 grid h-14 w-14 place-items-center rounded-full max-lg:bottom-4 max-lg:left-auto max-lg:right-6"
           >
-            <span className="pearl block h-6 w-6 transition-transform duration-300 group-hover:scale-125" />
+            <span aria-hidden className="pearl-sparkle left-0 top-1" />
+            <span aria-hidden className="pearl-sparkle right-0 top-0 [animation-delay:0.7s]" />
+            <span aria-hidden className="pearl-sparkle bottom-0 right-2 [animation-delay:1.4s]" />
+            <span className="pearl relative block h-9 w-9 transition-transform duration-300 group-hover:scale-125" />
           </button>,
           host,
         )}
