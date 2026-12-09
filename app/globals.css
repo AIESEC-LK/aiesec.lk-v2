@@ -261,8 +261,8 @@ html {
   z-index: 2;
   border-radius: 999px;
   padding: 0.4em 0.9em 0.45em;
-  font-family: var(--font-friendly);
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: clamp(12px, 0.95vw, 15px);
   line-height: 1.2;
   white-space: nowrap;

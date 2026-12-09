@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { congressPhotos as c, islandPhotos as i, spotlightPhotos as s, type PhotoAsset } from "@/constants/photos";
 import { GoAbroadButton, PartnerButton } from "./CtaButtons";
+import { intro } from "./introState";
+import { HelloCycle } from "./HelloCycle";
 import { Photo } from "@/components/home/Photo";
 import { entities } from "@/constants/entities";
 
@@ -33,7 +35,7 @@ const layouts: Record<"wide" | "narrow", { video: Rect; headline: Rect; info: Re
     video: { top: 51, left: 34, width: 26, height: 38 },
     tiles: [
       {
-        photo: s.threeFriends,
+        photo: c.batikTrio,
         top: 11,
         left: 54.5,
         width: 20.5,
@@ -43,7 +45,7 @@ const layouts: Record<"wide" | "narrow", { video: Rect; headline: Rect; info: Re
         say: hello("welcome home!", "bg-sun text-ink"),
       },
       {
-        photo: i.arrivalsPair,
+        photo: c.sarongPair,
         top: 11,
         left: 76.5,
         width: 20.5,
@@ -88,7 +90,7 @@ const layouts: Record<"wide" | "narrow", { video: Rect; headline: Rect; info: Re
     video: { top: 69, left: 5, width: 58, height: 20 },
     tiles: [
       {
-        photo: s.threeFriends,
+        photo: c.batikTrio,
         top: 30.5,
         left: 5,
         width: 44,
@@ -98,7 +100,7 @@ const layouts: Record<"wide" | "narrow", { video: Rect; headline: Rect; info: Re
         say: hello("welcome home!", "bg-sun text-ink"),
       },
       {
-        photo: i.arrivalsPair,
+        photo: c.sarongPair,
         top: 30.5,
         left: 51,
         width: 44,
@@ -145,8 +147,8 @@ export function IntroHero() {
     update();
     mq.addEventListener("change", update);
     // Let the loader lift before the tiles wipe in.
-    const seen = sessionStorage.getItem("aiesec-intro-seen");
-    const t = window.setTimeout(() => setRevealed(true), seen ? 80 : 3300);
+    const wait = Math.max(80, intro.revealAt - performance.now());
+    const t = window.setTimeout(() => setRevealed(true), wait);
     return () => {
       mq.removeEventListener("change", update);
       window.clearTimeout(t);
@@ -210,8 +212,9 @@ export function IntroHero() {
         >
           <Faces />
           <div>
-            <p className="font-friendly text-[clamp(13px,1.05vw,16px)] font-semibold text-blue">
-              Hello from AIESEC in Sri Lanka <span aria-hidden>&#9679;</span> since 1995
+            <p className="inline-flex items-center gap-2.5 font-friendly text-[clamp(14px,1.15vw,18px)] font-semibold text-ink/70">
+              <HelloCycle className="min-w-[5.5em] justify-items-center rounded-full bg-blue px-3.5 py-1.5 text-white shadow-[0_8px_18px_-10px_rgb(3_126_243/0.8)]" />
+              from AIESEC in Sri Lanka <span aria-hidden className="text-sun">&#9679;</span> since 1995
             </p>
             <h1 className="mt-[1.2vh] font-friendly text-[min(11.5vw,7.4vh)] font-bold leading-[0.98] tracking-[-0.02em] min-[900px]:text-[min(4.85vw,9.6vh)]">
               <span className="sr-only">AIESEC in Sri Lanka. </span>
