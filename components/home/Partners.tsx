@@ -1,7 +1,24 @@
 import Link from "next/link";
 import { globalPartners, nationalPartners } from "@/constants/patners";
 import type { Partner } from "@/types/partner";
+import { islandPhotos as i, worldPhotos as w, type PhotoAsset } from "@/constants/photos";
+import { Photo } from "./Photo";
 import { Reveal } from "./Reveal";
+
+/** What a partnership looks like on the ground, so organisations see the work before the pitch. */
+const proof: { photo: PhotoAsset; label: string; span: string }[] = [
+  { photo: i.firstDay, label: "International volunteers on day one", span: "md:col-span-5 md:row-span-2" },
+  { photo: i.schoolVisit, label: "Community projects in schools", span: "md:col-span-4" },
+  { photo: w.apacGroup, label: "Delegates from across Asia Pacific", span: "md:col-span-3" },
+  { photo: w.globalVillage, label: "Events that fill a hall", span: "md:col-span-3" },
+  { photo: i.prepSeminar, label: "Trained, prepared participants", span: "md:col-span-4" },
+];
+
+const reach = [
+  { value: "21", label: "University chapters" },
+  { value: "100+", label: "Countries in the network" },
+  { value: "1995", label: "In Sri Lanka since" },
+];
 
 const offers = [
   { title: "International talent", detail: "Host interns from our global network for roles that need a different perspective." },
@@ -45,6 +62,31 @@ export function Partners() {
             ))}
           </dl>
         </div>
+
+        <dl className="mt-16 grid grid-cols-3 border-y border-ink/15">
+          {reach.map((r) => (
+            <div key={r.label} className="border-r border-ink/15 px-4 py-6 last:border-r-0 md:px-8">
+              <dt className="sr-only">{r.label}</dt>
+              <dd className="font-display text-[clamp(2.2rem,5vw,4.5rem)] font-black leading-none text-blue [font-stretch:70%]">{r.value}</dd>
+              <dd className="mt-2 text-[11px] font-bold uppercase tracking-[0.12em] text-ink-soft md:text-xs">{r.label}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <ul className="mt-6 grid auto-rows-[38vw] grid-cols-2 gap-3 md:auto-rows-[15vw] md:grid-cols-12 xl:auto-rows-[220px]">
+          {proof.map((item, idx) => (
+            <li key={item.photo.name} className={`group relative overflow-hidden rounded-2xl bg-paper ${item.span} ${idx === 0 ? "col-span-2" : ""}`}>
+              <Photo
+                photo={item.photo}
+                sizes="(min-width: 768px) 40vw, 50vw"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-4 pt-10 text-sm font-bold text-white">
+                {item.label}
+              </span>
+            </li>
+          ))}
+        </ul>
 
         <LogoGrid title="National partners" partners={nationalPartners} large />
         <LogoGrid title="Global partners" partners={globalPartners} />
