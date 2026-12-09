@@ -37,7 +37,7 @@ export function DearWorld() {
                 be the ones waving at arrivals, your name on a sign and a little too much excitement on our faces.
               </p>
               <p>
-                Stay four weeks or six. We will find you work that matters, a home that feels like one, and a seat
+                However long you stay, we will find you work that matters, a home that feels like one, and a seat
                 at every table: rice and curry, eaten with your hands, the way it is meant to be.
               </p>
               <p>

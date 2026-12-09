@@ -1,4 +1,4 @@
-import { albumPhotos, featurePhotos, islandPhotos, type PhotoAsset } from "./photos";
+import { congressPhotos, featurePhotos, islandPhotos, type PhotoAsset } from "./photos";
 import { links } from "./site";
 
 export type Programme = {
@@ -64,7 +64,7 @@ export const programmes: Programme[] = [
     color: "#037ef3",
     pitch: "Volunteer in Sri Lanka",
     detail: "Join a community project on the island, hosted by local members who will show you the Sri Lanka visitors never see.",
-    duration: "4 or 6 weeks",
+    duration: "6 weeks to a year",
     href: links.igvSearch,
     cta: "Search projects",
     photo: islandPhotos.firstDayKoggala,
@@ -80,6 +80,6 @@ export const programmes: Programme[] = [
     duration: "6 to 18 months",
     href: links.igtSearch,
     cta: "Search internships",
-    photo: albumPhotos.vietnamSpeaking,
+    photo: congressPhotos.welcomeWalk,
   },
 ];
