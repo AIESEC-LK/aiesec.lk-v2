@@ -122,3 +122,16 @@ export const congressPhotos = {
   hug: { name: "ic-hug", width: 640, height: 960, alt: "Two delegates hugging and smiling at the International Congress in Sri Lanka" },
   game: ic("game", "Delegates from different countries leaning in over a table game"),
 } satisfies Record<string, PhotoAsset>;
+
+/** A hosting day in Sri Lanka from the members' own phones: sarongs, sweets, boat rides and waterfalls. Used only as background fill. */
+const host = (name: string, alt: string, tall = false): PhotoAsset => ({ name: `host-${name}`, width: 640, height: tall ? 853 : 480, alt });
+export const hostPhotos = {
+  garden: host("garden", "Sri Lankan members and international interns standing together in a leafy garden"),
+  selfie: host("selfie", "A member taking a selfie with a group of interns"),
+  boat: host("boat", "An intern sitting with a Sri Lankan family on a boat by a lake"),
+  sarongTrio: host("sarong-trio", "Three interns in Sri Lankan sarongs", true),
+  lineup: host("lineup", "A group of interns and members lined up, several wearing sarongs"),
+  trio: host("trio", "Two members and an intern smiling for a selfie"),
+  sweets: host("sweets", "A plate of Sri Lankan sweets: kokis, kavum and aasmi", true),
+  waterfall: host("waterfall", "Interns and members visiting a waterfall", true),
+} satisfies Record<string, PhotoAsset>;

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { albumPhotos as a, spotlightPhotos as s, type PhotoAsset } from "@/constants/photos";
+import { albumPhotos as a, hostPhotos as h, spotlightPhotos as s, type PhotoAsset } from "@/constants/photos";
 import { entities } from "@/constants/entities";
 import { Photo } from "@/components/home/Photo";
 
@@ -16,6 +16,15 @@ const floaters: { photo: PhotoAsset; x: number; y: number; w: number; depth: num
   { photo: a.twoFriends, x: 72, y: 78, w: 13, depth: 0.7, tilt: 5 },
   { photo: s.outdoorLaughter, x: 12, y: 84, w: 16, depth: 1.2, tilt: -2 },
   { photo: a.igniteShirt, x: 88, y: 26, w: 10, depth: 0.5, tilt: -6 },
+  // A second wave that drifts up later, so the later numbers are not left on an empty page.
+  { photo: h.sweets, x: 70, y: 82, w: 8, depth: 0.7, tilt: 6 },
+  { photo: h.boat, x: 2, y: 92, w: 11, depth: 0.9, tilt: 3 },
+  { photo: h.waterfall, x: 88, y: 100, w: 9, depth: 1, tilt: -5 },
+  { photo: h.sarongTrio, x: 20, y: 108, w: 9, depth: 1.1, tilt: -4 },
+  { photo: h.lineup, x: 73, y: 116, w: 12, depth: 1.2, tilt: 3 },
+  { photo: h.garden, x: 3, y: 122, w: 12, depth: 1.25, tilt: -3 },
+  { photo: h.selfie, x: 87, y: 128, w: 11, depth: 1.3, tilt: 2 },
+  { photo: h.trio, x: 17, y: 134, w: 10, depth: 1.3, tilt: 4 },
 ];
 
 const beats = [
