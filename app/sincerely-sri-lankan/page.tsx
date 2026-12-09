@@ -9,7 +9,7 @@ import { links } from "@/constants/site";
 
 const title = "Sincerely Sri Lankan";
 const description =
-  "Volunteer or intern in Sri Lanka with AIESEC. Find an iGV project or iGT internship and spend anywhere from six weeks to a year on the island.";
+  "Volunteer or intern in Sri Lanka with AIESEC. Find an iGV project or iGT internship and spend anywhere from four weeks to a year on the island.";
 
 export const metadata: Metadata = {
   title,
@@ -30,7 +30,7 @@ const paths = [
     id: "volunteer",
     code: "iGV",
     name: "Volunteer in Sri Lanka",
-    length: "6 weeks to a year",
+    length: "4 to 6 weeks",
     body: "Join a social project run with local partners: teaching, community work and the Sustainable Development Goals, side by side with Sri Lankan students.",
     href: links.igvSearch,
     cta: "Search volunteer projects",
@@ -41,7 +41,7 @@ const paths = [
     id: "intern",
     code: "iGT",
     name: "Intern in Sri Lanka",
-    length: "6 weeks to 18 months",
+    length: "3 months to 1 year",
     body: "A paid professional internship with a Sri Lankan company in tech, marketing, business or teaching, with the visa and arrival handled alongside you.",
     href: links.igtSearch,
     cta: "Search internships",
