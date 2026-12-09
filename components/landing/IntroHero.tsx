@@ -45,7 +45,7 @@ const layouts: Record<"wide" | "narrow", { video: Rect; headline: Rect; info: Re
         say: hello("welcome home!", "bg-sun text-ink"),
       },
       {
-        photo: c.sarongPair,
+        photo: c.hug,
         top: 11,
         left: 76.5,
         width: 20.5,
@@ -100,7 +100,7 @@ const layouts: Record<"wide" | "narrow", { video: Rect; headline: Rect; info: Re
         say: hello("welcome home!", "bg-sun text-ink"),
       },
       {
-        photo: c.sarongPair,
+        photo: c.hug,
         top: 30.5,
         left: 51,
         width: 44,

@@ -17,7 +17,7 @@ const columns: { photo: PhotoAsset; place: string }[][] = [
     { photo: i.prepSeminar, place: "Welcome seminar" },
   ],
   [
-    { photo: c.friends, place: "International Congress" },
+    { photo: c.sarongPair, place: "Sarongs on" },
     { photo: c.dinner, place: "A taste of home" },
   ],
 ];

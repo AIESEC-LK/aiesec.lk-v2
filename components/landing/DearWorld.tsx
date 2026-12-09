@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { albumPhotos as a, islandPhotos as i } from "@/constants/photos";
+import { albumPhotos as a, congressPhotos as c, islandPhotos as i } from "@/constants/photos";
 import { links } from "@/constants/site";
 import { Photo } from "@/components/home/Photo";
 
@@ -88,8 +88,8 @@ export function DearWorld() {
             <figcaption>We&apos;ll be at arrivals</figcaption>
           </motion.figure>
           <motion.figure style={{ y: cardB, rotate: 5 }} className="postcard absolute right-0 top-[8%] w-[50%]">
-            <Photo photo={a.vietnamDance} sizes="(min-width: 1024px) 24vw, 50vw" className="aspect-[4/3] w-full object-cover" />
-            <figcaption>Friends from AIESEC in Vietnam</figcaption>
+            <Photo photo={c.nightDance} sizes="(min-width: 1024px) 24vw, 50vw" className="aspect-[4/3] w-full object-cover" />
+            <figcaption>Dancing at Sri Lankan Night</figcaption>
           </motion.figure>
           <motion.figure style={{ y: cardC, rotate: -2 }} className="postcard absolute bottom-[4%] right-[8%] z-20 w-[56%]">
             <Photo photo={a.delegateFilming} sizes="(min-width: 1024px) 26vw, 56vw" className="aspect-[4/3] w-full object-cover" />

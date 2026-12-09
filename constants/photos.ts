@@ -118,5 +118,7 @@ export const congressPhotos = {
   maskYellow: ic("mask-yellow", "A Sri Lankan mask dancer in yellow and red performing for delegates at night"),
   dancersBw: ic("dancers-bw", "Black and white photo of two traditional Sri Lankan dancers in masks"),
   clapping: ic("clapping", "Delegates from different countries clapping together in the hall"),
+  everyone: ic("everyone", "Every delegate of the International Congress 2025 together in one group photo"),
+  hug: { name: "ic-hug", width: 640, height: 960, alt: "Two delegates hugging and smiling at the International Congress in Sri Lanka" },
   game: ic("game", "Delegates from different countries leaning in over a table game"),
 } satisfies Record<string, PhotoAsset>;
