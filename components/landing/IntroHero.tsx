@@ -10,7 +10,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { spotlightPhotos as s, worldPhotos as w, type PhotoAsset } from "@/constants/photos";
+import { epPhotos as e, spotlightPhotos as s, worldPhotos as w, type PhotoAsset } from "@/constants/photos";
 import { Photo } from "@/components/home/Photo";
 import { entities } from "@/constants/entities";
 
@@ -23,7 +23,7 @@ const layouts: Record<"wide" | "narrow", { video: Rect; card: Rect; tiles: Tile[
     card: { top: 13, left: 3, width: 31, height: 75 },
     video: { top: 13, left: 35.5, width: 35.5, height: 75 },
     tiles: [
-      { photo: w.arrival, top: 13, left: 72.5, width: 24.5, height: 29, drift: [40, -30], delay: 0.15 },
+      { photo: e.pyramidPinch, top: 13, left: 72.5, width: 24.5, height: 29, drift: [40, -30], delay: 0.15 },
       { photo: s.delegateBraids, top: 44, left: 72.5, width: 11.5, height: 44, drift: [30, 40], delay: 0.3 },
       { photo: w.globalVillage, top: 44, left: 85.5, width: 11.5, height: 21, drift: [60, 10], delay: 0.4 },
       { photo: w.dance, top: 67, left: 85.5, width: 11.5, height: 21, drift: [50, 50], delay: 0.5 },
@@ -33,7 +33,7 @@ const layouts: Record<"wide" | "narrow", { video: Rect; card: Rect; tiles: Tile[
     card: { top: 9, left: 4, width: 92, height: 51 },
     video: { top: 62, left: 4, width: 60, height: 27 },
     tiles: [
-      { photo: w.arrival, top: 62, left: 66, width: 30, height: 13, drift: [50, -10], delay: 0.2 },
+      { photo: e.pyramidPinch, top: 62, left: 66, width: 30, height: 13, drift: [50, -10], delay: 0.2 },
       { photo: s.delegateBraids, top: 77, left: 66, width: 30, height: 12, drift: [50, 20], delay: 0.35 },
     ],
   },
