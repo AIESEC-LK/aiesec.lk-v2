@@ -42,6 +42,7 @@
   --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-friendly: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --color-blue: #037ef3;
   --color-blue-deep: #0262c0;
   --color-ink: #0b1b2e;
@@ -162,7 +163,8 @@ html {
   transition: clip-path 1.4s cubic-bezier(0.77, 0, 0.18, 1);
 }
 .reveal-wipe.is-in {
-  clip-path: inset(0 0 0 0);
+  /* Open past the box so shadows, outlines and hover lifts are never cut off. */
+  clip-path: inset(-40px -40px -40px -40px);
 }
 
 .link-underline {
@@ -221,3 +223,91 @@ html {
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+/* The main calls to action: a clean pill with an icon chip that nudges on hover. */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  border-radius: 999px;
+  padding: 0.4em 0.45em 0.4em 1.3em;
+  font-family: var(--font-friendly);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  box-shadow: 0 10px 24px -14px rgb(11 27 46 / 0.55);
+  transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo), background-color 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.cta-btn .chip {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 999px;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgb(11 27 46 / 0.6); }
+  .cta-btn:hover .chip { transform: translateX(2px) rotate(-8deg); }
+}
+.cta-btn:active { transform: translateY(0) scale(0.98); }
+.cta-btn:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 3px; }
+
+/* Little speech-bubble stickers on hero photos. */
+.say {
+  position: absolute;
+  z-index: 2;
+  border-radius: 999px;
+  padding: 0.4em 0.9em 0.45em;
+  font-family: var(--font-friendly);
+  font-weight: 600;
+  font-size: clamp(12px, 0.95vw, 15px);
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px -6px rgb(11 27 46 / 0.45);
+  animation: bob 3.6s ease-in-out infinite;
+}
+.say::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 18px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+@keyframes bob { 50% { transform: translateY(-4px) rotate(-2deg); } }
+
+/* The PEARL easter egg: a small iridescent pearl. */
+.pearl {
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 32% 28%, #fff 0 14%, transparent 32%),
+    radial-gradient(circle at 70% 75%, rgb(255 200 230 / 0.8), transparent 55%),
+    radial-gradient(circle at 30% 80%, rgb(170 220 255 / 0.85), transparent 55%),
+    radial-gradient(circle at 50% 50%, #fbf6f0, #e7dcd3 70%, #cbbdb3);
+  box-shadow: inset -3px -4px 8px rgb(120 100 90 / 0.35), 0 6px 14px -4px rgb(11 27 46 / 0.4);
+  animation: pearl-glint 2.8s ease-in-out infinite;
+}
+@keyframes pearl-glint {
+  50% { filter: brightness(1.12) saturate(1.3); transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .say, .pearl { animation: none; }
+}
+
+.pearl-pop { animation: pearl-pop 0.5s var(--ease-out-expo) both; }
+@keyframes pearl-pop { from { opacity: 0; transform: translateY(24px) scale(0.94); } }
+@media (prefers-reduced-motion: reduce) { .pearl-pop { animation: none; } }
+
+.marquee-reverse { animation-direction: reverse; }
+.partner-row:hover .marquee { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .partner-wall .marquee { flex-wrap: wrap; width: auto; justify-content: center; }
+  .partner-wall li[aria-hidden] { display: none; }
+}

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Fraunces, Lato } from "next/font/google";
+import { Archivo, Bricolage_Grotesque, Fraunces, Lato } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { contactInfo } from "@/constants/contact";
@@ -8,6 +8,13 @@ const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
   axes: ["wdth"],
+  display: "swap",
+});
+
+/** Warm but grown-up, for the first screen and the main calls to action. */
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
@@ -93,7 +100,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${lato.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${lato.variable} ${fraunces.variable} ${bricolage.variable}`}>
       <body className="font-sans antialiased">
         {children}
         <Toaster />
