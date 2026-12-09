@@ -253,7 +253,7 @@ export function IntroHero() {
           className={`reveal-wipe absolute z-20 flex flex-col justify-between gap-3 text-ink ${revealed ? "is-in" : ""}`}
         >
           <p className="text-[clamp(14px,1.05vw,17px)] leading-relaxed text-ink/80 max-[899px]:hidden">
-            Find your people, lead a team at home and spend four or six weeks abroad. Since 1948 AIESEC has trusted
+            Find your people, lead real teams, live and work abroad and welcome the world to Sri Lanka. Since 1948 AIESEC has trusted
             young people early, for peace and the fulfilment of humankind&apos;s potential.
           </p>
           <dl className="grid grid-cols-3 rounded-2xl bg-white/70 px-1 py-3 ring-1 ring-ink/10">
@@ -287,7 +287,7 @@ export function IntroHero() {
           className="pointer-events-none absolute inset-x-0 top-1/2 z-30 -translate-y-1/2 px-[var(--gutter)] text-center text-white"
         >
           <p className="mb-5 font-friendly text-[clamp(15px,1.4vw,20px)] font-medium text-white/85">
-            A team at home. Four or six weeks abroad. Friends in 100+ countries.
+            Lead real teams. Live and work abroad. Host the world at home. Grow for life.
           </p>
           <p className="font-friendly text-[min(13vw,17vh)] font-bold leading-[0.92] tracking-[-0.02em]">
             Then change
