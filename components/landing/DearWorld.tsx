@@ -92,8 +92,8 @@ export function DearWorld() {
             <figcaption>Dancing at Sri Lankan Night</figcaption>
           </motion.figure>
           <motion.figure style={{ y: cardC, rotate: -2 }} className="postcard absolute bottom-[4%] right-[8%] z-20 w-[56%]">
-            <Photo photo={a.delegateFilming} sizes="(min-width: 1024px) 26vw, 56vw" className="aspect-[4/3] w-full object-cover" />
-            <figcaption>Greetings from the island</figcaption>
+            <Photo photo={c.maskYellow} sizes="(min-width: 1024px) 26vw, 56vw" className="aspect-[4/3] w-full object-cover" />
+            <figcaption>A welcome, island style</figcaption>
           </motion.figure>
         </div>
       </div>

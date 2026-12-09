@@ -9,7 +9,7 @@ import { Photo } from "@/components/home/Photo";
 
 /** National conference moments interleaved with the International Congress we hosted. */
 const flyers: PhotoAsset[] = [
-  a.cheer, c.laugh, a.stageDance, c.maskYellow, a.walkingTogether, c.game, a.greenJerseys, c.clapping,
+  a.cheer, c.laugh, a.stageDance, a.courtyardCrowd, a.walkingTogether, c.game, a.greenJerseys, c.clapping,
   w.natconDance, c.dancersBw, a.danceSmile, c.friends, a.phoneHuddle, c.cheer,
 ];
 
