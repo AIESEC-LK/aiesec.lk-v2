@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { intro } from "./introState";
 
 /** Cities the board flips through before it settles on the one that matters. */
 const stops = ["COLOMBO", "ISTANBUL", "NAIROBI", "HANOI", "LIMA", "BERLIN", "THE WORLD"];
@@ -17,7 +18,7 @@ const pad = (word: string) => word.padEnd(CELLS, " ").slice(0, CELLS);
 /**
  * Opening curtain styled as an airport departures board. The flaps clatter through cities
  * around the world, land on THE WORLD, and the board splits open onto the site.
- * Shown once per session.
+ * Plays on every visit, but not on in-app navigation back to home.
  */
 export function Loader() {
   const [phase, setPhase] = useState<"run" | "split" | "done">("run");
@@ -26,10 +27,13 @@ export function Loader() {
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || sessionStorage.getItem("aiesec-intro-seen")) {
+    if (reduce || intro.played) {
       setPhase("done");
       return;
     }
+    intro.played = true;
+    // The hero starts its reveal as the board splits.
+    intro.revealAt = performance.now() + TOTAL + 250;
     document.documentElement.style.overflow = "hidden";
     const start = performance.now();
     let last = 0;
@@ -52,7 +56,6 @@ export function Loader() {
       if (t < TOTAL) frame = requestAnimationFrame(tick);
       else {
         setCells(pad(stops[stops.length - 1]).split(""));
-        sessionStorage.setItem("aiesec-intro-seen", "1");
         setPhase("split");
         window.setTimeout(() => {
           document.documentElement.style.overflow = "";
