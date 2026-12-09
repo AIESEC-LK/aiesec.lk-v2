@@ -8,6 +8,8 @@ import { WorldWide } from "@/components/landing/WorldWide";
 import { ProgrammeDeck } from "@/components/landing/ProgrammeDeck";
 import { FirstSteps } from "@/components/landing/FirstSteps";
 import { DearWorld } from "@/components/landing/DearWorld";
+import { FloatingCta } from "@/components/landing/FloatingCta";
+import { PearlSeason } from "@/components/landing/PearlSeason";
 import { TakeFlight } from "@/components/landing/TakeFlight";
 import { Chapters } from "@/components/home/Chapters";
 import { Partners } from "@/components/home/Partners";
@@ -34,6 +36,8 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <FloatingCta />
+      <PearlSeason />
     </>
   );
 }
