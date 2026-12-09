@@ -40,9 +40,9 @@ export function FloatingCta() {
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[140%] opacity-0"
       }`}
     >
-      <div className="flex items-center gap-2 rounded-full bg-white/85 p-2 pb-2.5 shadow-[0_18px_40px_-16px_rgb(11_27_46/0.45)] ring-1 ring-ink/10 backdrop-blur-md">
-        <GoAbroadButton className="!text-[15px] max-[380px]:!pl-3.5" />
-        <PartnerButton className="!text-[15px] max-[380px]:!pl-3.5" />
+      <div className="cta-dock flex items-center gap-2 rounded-full bg-white/85 p-2 pb-2.5 shadow-[0_18px_40px_-16px_rgb(11_27_46/0.45)] ring-1 ring-ink/10 backdrop-blur-md">
+        <GoAbroadButton className="!text-[15px]" />
+        <PartnerButton className="!text-[15px]" />
         <button
           type="button"
           onClick={scrollToTop}

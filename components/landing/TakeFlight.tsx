@@ -19,7 +19,7 @@ export function TakeFlight() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
-  const headOpacity = useTransform(p, [0.05, 0.15, 0.5, 0.58], [0, 1, 1, 0]);
+  const headOpacity = useTransform(p, [0.01, 0.08, 0.5, 0.58], [0, 1, 1, 0]);
   const headScale = useTransform(p, [0.05, 0.58], [0.9, 1.15]);
   const ctaOpacity = useTransform(p, [0.62, 0.72], [0, 1]);
   const ctaY = useTransform(p, [0.62, 0.72], ["30%", "0%"]);

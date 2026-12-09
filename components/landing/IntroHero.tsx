@@ -85,36 +85,36 @@ const layouts: Record<"wide" | "narrow", { video: Rect; headline: Rect; info: Re
     ],
   },
   narrow: {
-    headline: { top: 10, left: 5, width: 90, height: 19 },
-    info: { top: 52, left: 5, width: 90, height: 15 },
-    video: { top: 69, left: 5, width: 58, height: 20 },
+    headline: { top: 9.5, left: 5, width: 90, height: 24 },
+    info: { top: 52.5, left: 5, width: 90, height: 19 },
+    video: { top: 73, left: 5, width: 58, height: 17 },
     tiles: [
       {
         photo: c.batikTrio,
-        top: 30.5,
+        top: 35,
         left: 5,
         width: 44,
-        height: 20,
+        height: 16,
         drift: [-40, -20],
         delay: 0.1,
         say: hello("welcome home!", "bg-sun text-ink"),
       },
       {
         photo: c.hug,
-        top: 30.5,
+        top: 35,
         left: 51,
         width: 44,
-        height: 20,
+        height: 16,
         drift: [40, -20],
         delay: 0.2,
         say: hello("ayubowan!", "bg-blue text-white", "right-3 top-3"),
       },
       {
         photo: c.selfie,
-        top: 69,
+        top: 73,
         left: 65,
         width: 30,
-        height: 20,
+        height: 17,
         drift: [40, 20],
         delay: 0.3,
       },
@@ -212,11 +212,14 @@ export function IntroHero() {
         >
           <Faces />
           <div>
-            <p className="inline-flex items-center gap-2.5 font-friendly text-[clamp(14px,1.15vw,18px)] font-semibold text-ink/70">
+            <p className="inline-flex items-center gap-2.5 font-friendly text-[clamp(13px,1.15vw,18px)] font-semibold text-ink/70">
               <HelloCycle className="min-w-[5.5em] justify-items-center rounded-full bg-blue px-3.5 py-1.5 text-white shadow-[0_8px_18px_-10px_rgb(3_126_243/0.8)]" />
-              from AIESEC in Sri Lanka <span aria-hidden className="text-sun">&#9679;</span> since 1995
+              from AIESEC in Sri Lanka{" "}
+              <span className="max-[899px]:hidden">
+                <span aria-hidden className="text-sun">&#9679;</span> since 1995
+              </span>
             </p>
-            <h1 className="mt-[1.2vh] font-friendly text-[min(11.5vw,7.4vh)] font-bold leading-[0.98] tracking-[-0.02em] min-[900px]:text-[min(4.85vw,9.6vh)]">
+            <h1 className="mt-[1.2vh] font-friendly text-[min(10vw,5.2vh)] font-bold leading-[0.98] tracking-[-0.02em] min-[900px]:text-[min(4.85vw,9.6vh)]">
               <span className="sr-only">AIESEC in Sri Lanka. </span>
               Leaders aren&apos;t born.
               <br />

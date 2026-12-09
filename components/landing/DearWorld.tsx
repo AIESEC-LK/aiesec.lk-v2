@@ -82,7 +82,7 @@ export function DearWorld() {
         </div>
 
         {/* Postcards from people who already made the trip, overlapping so there is no dead space. */}
-        <div className="relative h-[min(118vw,720px)] lg:col-span-6 lg:h-[min(86vh,780px)]">
+        <div className="relative h-[min(142vw,720px)] lg:col-span-6 lg:h-[min(86vh,780px)]">
           <motion.figure style={{ y: cardA, rotate: -4 }} className="postcard absolute left-[2%] top-0 z-10 w-[54%]">
             <Photo photo={i.arrivals} sizes="(min-width: 1024px) 26vw, 54vw" className="aspect-[4/5] w-full object-cover" />
             <figcaption>We&apos;ll be at arrivals</figcaption>

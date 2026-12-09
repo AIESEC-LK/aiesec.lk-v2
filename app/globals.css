@@ -229,6 +229,7 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 0.75em;
+  white-space: nowrap;
   border-radius: 999px;
   padding: 0.4em 0.45em 0.4em 1.3em;
   font-family: var(--font-friendly);
@@ -251,6 +252,12 @@ html {
 @media (hover: hover) {
   .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgb(11 27 46 / 0.6); }
   .cta-btn:hover .chip { transform: translateX(2px) rotate(-8deg); }
+}
+@media (max-width: 420px) {
+  .cta-btn { font-size: 14.5px; }
+  /* The floating dock drops the icon chips on phones so all three controls fit. */
+  .cta-dock .cta-btn { padding: 0.75em 1.15em; }
+  .cta-dock .chip { display: none; }
 }
 .cta-btn:active { transform: translateY(0) scale(0.98); }
 .cta-btn:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 3px; }

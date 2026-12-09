@@ -62,7 +62,7 @@ export function WorldWide() {
           <motion.div
             aria-hidden
             style={{ opacity: shade }}
-            className="absolute inset-0 bg-[linear-gradient(90deg,rgb(11_27_46/0.1)_30%,rgb(11_27_46/0.88)_64%),linear-gradient(0deg,rgb(11_27_46/0.7),transparent_45%)]"
+            className="absolute inset-0 bg-[linear-gradient(0deg,rgb(11_27_46/0.96)_0%,rgb(11_27_46/0.92)_58%,rgb(11_27_46/0.2)_80%)] md:bg-[linear-gradient(90deg,rgb(11_27_46/0.1)_30%,rgb(11_27_46/0.88)_64%),linear-gradient(0deg,rgb(11_27_46/0.7),transparent_45%)]"
           />
         </motion.div>
 
@@ -106,7 +106,7 @@ function Wall({ progress }: { progress?: MotionValue<number> }) {
   return (
     <div className="grid h-full w-full grid-cols-3 gap-[clamp(8px,1vw,16px)] p-[clamp(8px,1vw,16px)] md:w-[54%]">
       {columns.map((col, i) => (
-        <WallColumn key={i} items={col} index={i} progress={progress} />
+        <WallColumn key={i} items={col} extra={columns[(i + 1) % columns.length]} index={i} progress={progress} />
       ))}
     </div>
   );
@@ -114,10 +114,13 @@ function Wall({ progress }: { progress?: MotionValue<number> }) {
 
 function WallColumn({
   items,
+  extra,
   index,
   progress,
 }: {
   items: { photo: PhotoAsset; place: string }[];
+  /** More photos shown only on phones, where narrow columns would leave the wall half empty. */
+  extra: { photo: PhotoAsset; place: string }[];
   index: number;
   progress?: MotionValue<number>;
 }) {
@@ -126,8 +129,8 @@ function WallColumn({
   const y = useTransform(progress ?? fallback, [0, 1], index % 2 ? ["-14%", "4%"] : ["2%", "-16%"]);
   return (
     <motion.div style={progress ? { y } : undefined} className="flex flex-col gap-[clamp(8px,1vw,16px)]">
-      {items.map(({ photo, place }) => (
-        <figure key={photo.name} className="relative overflow-hidden rounded-[clamp(10px,1.2vw,18px)] bg-white/10">
+      {[...items.map((item) => ({ ...item, phoneOnly: false })), ...extra.map((item) => ({ ...item, phoneOnly: true }))].map(({ photo, place, phoneOnly }) => (
+        <figure key={photo.name + phoneOnly} className={`relative overflow-hidden ${phoneOnly ? "md:hidden" : ""} rounded-[clamp(10px,1.2vw,18px)] bg-white/10`}>
           <Photo photo={photo} sizes="(min-width: 768px) 21vw, 33vw" className="aspect-[4/5] w-full object-cover" />
           <figcaption className="absolute bottom-2 left-2 rounded-full bg-sun px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-ink md:text-[11px]">
             {place}

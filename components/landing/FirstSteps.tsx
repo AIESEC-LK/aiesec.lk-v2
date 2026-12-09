@@ -71,7 +71,7 @@ function Floater({ floater, progress }: { floater: (typeof floaters)[number]; pr
   return (
     <motion.figure
       style={{ y, opacity, scale, left: `${floater.x}%`, top: `${floater.y}%`, width: `${floater.w}vw`, rotate: `${floater.tilt}deg` }}
-      className="absolute min-w-[110px] overflow-hidden rounded-[10px] bg-[#e6ded6] shadow-[0_18px_40px_-18px_rgb(11_27_46/0.45)]"
+      className="absolute min-w-[84px] overflow-hidden md:min-w-[110px] rounded-[10px] bg-[#e6ded6] shadow-[0_18px_40px_-18px_rgb(11_27_46/0.45)]"
     >
       <Photo photo={floater.photo} sizes="20vw" className="aspect-[4/5] w-full object-cover" />
     </motion.figure>
@@ -88,7 +88,7 @@ function Beat({ beat, index, progress }: { beat: (typeof beats)[number]; index: 
   return (
     <motion.div
       style={{ opacity, scale, y }}
-      className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 text-center"
+      className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 text-center max-md:w-[92vw] max-md:bg-[radial-gradient(closest-side,rgb(247_241_234)_55%,rgb(247_241_234/0.85)_75%,transparent)] max-md:py-14"
     >
       <p className="font-display text-[min(30vw,34vh)] font-black leading-[0.8] tracking-[-0.02em] text-blue [font-stretch:68%]">
         {beat.value}
