@@ -6,25 +6,40 @@ import { albumPhotos as a, hostPhotos as h, spotlightPhotos as s, type PhotoAsse
 import { entities } from "@/constants/entities";
 import { Photo } from "@/components/home/Photo";
 
-/** Photos scattered around the frame; depth sets size and how fast they float. */
-const floaters: { photo: PhotoAsset; x: number; y: number; w: number; depth: number; tilt: number }[] = [
-  { photo: s.threeFriends, x: 4, y: 58, w: 17, depth: 1, tilt: -4 },
-  { photo: a.smilingTrio, x: 18, y: 4, w: 13, depth: 0.6, tilt: 3 },
-  { photo: s.wayambaLegacy, x: 74, y: 6, w: 19, depth: 1.1, tilt: 4 },
-  { photo: a.handsUp, x: 80, y: 52, w: 15, depth: 0.8, tilt: -3 },
-  { photo: s.akeshSpeaking, x: 6, y: 14, w: 12, depth: 0.5, tilt: 2 },
-  { photo: a.twoFriends, x: 72, y: 78, w: 13, depth: 0.7, tilt: 5 },
-  { photo: s.outdoorLaughter, x: 12, y: 84, w: 16, depth: 1.2, tilt: -2 },
-  { photo: a.igniteShirt, x: 88, y: 26, w: 10, depth: 0.5, tilt: -6 },
-  // A second wave that drifts up later, so the later numbers are not left on an empty page.
-  { photo: h.sweets, x: 70, y: 82, w: 8, depth: 0.7, tilt: 6 },
-  { photo: h.boat, x: 2, y: 92, w: 11, depth: 0.9, tilt: 3 },
-  { photo: h.waterfall, x: 88, y: 100, w: 9, depth: 1, tilt: -5 },
-  { photo: h.sarongTrio, x: 20, y: 108, w: 9, depth: 1.1, tilt: -4 },
-  { photo: h.lineup, x: 73, y: 116, w: 12, depth: 1.2, tilt: 3 },
-  { photo: h.garden, x: 3, y: 122, w: 12, depth: 1.25, tilt: -3 },
-  { photo: h.selfie, x: 87, y: 128, w: 11, depth: 1.3, tilt: 2 },
-  { photo: h.trio, x: 17, y: 134, w: 10, depth: 1.3, tilt: 4 },
+type Shot = { photo: PhotoAsset; x: number; y: number; w: number; tilt: number };
+
+/**
+ * One small group of photos per scene (the intro, then each number). A group arrives with its
+ * number, drifts gently while it is on screen and leaves as the next number takes over, so the
+ * photos always move in step with the story. Corners only: the centre stays clear for the copy.
+ */
+const shotsByScene: Shot[][] = [
+  [
+    { photo: s.threeFriends, x: 4, y: 10, w: 15, tilt: -4 },
+    { photo: a.smilingTrio, x: 70, y: 8, w: 12, tilt: 3 },
+    { photo: s.outdoorLaughter, x: 7, y: 64, w: 13, tilt: 2 },
+    { photo: a.handsUp, x: 74, y: 60, w: 14, tilt: -3 },
+  ],
+  [
+    { photo: s.akeshSpeaking, x: 8, y: 12, w: 12, tilt: 3 },
+    { photo: a.igniteShirt, x: 78, y: 14, w: 11, tilt: -5 },
+    { photo: a.twoFriends, x: 70, y: 64, w: 13, tilt: 4 },
+  ],
+  [
+    { photo: s.wayambaLegacy, x: 72, y: 8, w: 15, tilt: 4 },
+    { photo: h.lineup, x: 4, y: 58, w: 15, tilt: -3 },
+    { photo: h.trio, x: 10, y: 10, w: 11, tilt: 2 },
+  ],
+  [
+    { photo: h.boat, x: 5, y: 12, w: 14, tilt: -3 },
+    { photo: h.sarongTrio, x: 78, y: 10, w: 10, tilt: 4 },
+    { photo: h.waterfall, x: 74, y: 60, w: 11, tilt: -4 },
+  ],
+  [
+    { photo: h.garden, x: 70, y: 10, w: 14, tilt: 3 },
+    { photo: h.selfie, x: 6, y: 62, w: 14, tilt: -2 },
+    { photo: h.sweets, x: 8, y: 12, w: 10, tilt: 5 },
+  ],
 ];
 
 const beats = [
@@ -33,6 +48,15 @@ const beats = [
   { value: "1,500+", label: "exchanges, in and out of Sri Lanka" },
   { value: "30+", label: "years building leaders" },
 ];
+
+/** Scroll windows: the intro, then one window per number. The last one holds to the end. */
+const SPAN = 0.16;
+const scenes = shotsByScene.map((shots, i) => ({
+  shots,
+  from: i === 0 ? 0 : 0.24 + (i - 1) * SPAN,
+  to: i === 0 ? 0.22 : i === shotsByScene.length - 1 ? 1 : 0.24 + i * SPAN,
+  last: i === shotsByScene.length - 1,
+}));
 
 export function FirstSteps() {
   const reduce = useReducedMotion();
@@ -47,9 +71,11 @@ export function FirstSteps() {
   return (
     <section ref={ref} aria-labelledby="steps-heading" className="sheet relative z-30 -mt-[100vh] h-[560vh] bg-paper text-ink">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        {floaters.map((f) => (
-          <Floater key={f.photo.name} floater={f} progress={p} />
-        ))}
+        {scenes.map((scene) =>
+          scene.shots.map((shot, k) => (
+            <SceneShot key={shot.photo.name} shot={shot} order={k} from={scene.from} to={scene.to} last={scene.last} progress={p} />
+          )),
+        )}
 
         <motion.div
           style={{ opacity: introOpacity, y: introY }}
@@ -73,22 +99,51 @@ export function FirstSteps() {
   );
 }
 
-function Floater({ floater, progress }: { floater: (typeof floaters)[number]; progress: MotionValue<number> }) {
-  const y = useTransform(progress, [0, 1], [`${30 * floater.depth}vh`, `${-60 * floater.depth}vh`]);
-  const opacity = useTransform(progress, [0, 0.08, 0.86, 0.95], [0, 1, 1, 0]);
-  const scale = useTransform(progress, [0, 0.12], [0.85, 1]);
+function SceneShot({
+  shot,
+  order,
+  from,
+  to,
+  last,
+  progress,
+}: {
+  shot: Shot;
+  order: number;
+  from: number;
+  to: number;
+  last: boolean;
+  progress: MotionValue<number>;
+}) {
+  // A small stagger so a group settles one photo after another rather than all at once.
+  const d = order * 0.012;
+  const inEnd = from + 0.05 + d;
+  const outStart = to - 0.045;
+  const opacity = useTransform(progress, [from + d, inEnd, outStart, to], [0, 1, 1, last ? 1 : 0]);
+  const scale = useTransform(progress, [from + d, inEnd + 0.01, outStart, to], [0.86, 1, 1, last ? 1 : 1.05]);
+  // One continuous, gentle drift across the whole window, a little quicker on the way out.
+  const y = useTransform(progress, [from, outStart, to], ["7vh", "-3vh", last ? "-3vh" : "-11vh"]);
   return (
     <motion.figure
-      style={{ y, opacity, scale, left: `${floater.x}%`, top: `${floater.y}%`, width: `${floater.w}vw`, rotate: `${floater.tilt}deg` }}
-      className="absolute min-w-[84px] overflow-hidden md:min-w-[110px] rounded-[10px] bg-[#e6ded6] shadow-[0_18px_40px_-18px_rgb(11_27_46/0.45)]"
+      style={{
+        y,
+        opacity,
+        scale,
+        left: `${shot.x}%`,
+        width: `${shot.w}vw`,
+        rotate: `${shot.tilt}deg`,
+        // Phones stack the copy taller, so the lower photos sit further down there.
+        ["--top" as string]: `${shot.y}%`,
+        ["--top-phone" as string]: `${shot.y >= 50 ? 74 : shot.y}%`,
+      }}
+      className="absolute top-[var(--top-phone)] md:top-[var(--top)] min-w-[96px] overflow-hidden rounded-[10px] bg-[#e6ded6] shadow-[0_18px_40px_-18px_rgb(11_27_46/0.45)] will-change-transform md:min-w-[110px]"
     >
-      <Photo photo={floater.photo} sizes="20vw" className="aspect-[4/5] w-full object-cover" />
+      <Photo photo={shot.photo} sizes="(min-width: 768px) 16vw, 30vw" className="aspect-[4/5] w-full object-cover" />
     </motion.figure>
   );
 }
 
 function Beat({ beat, index, progress }: { beat: (typeof beats)[number]; index: number; progress: MotionValue<number> }) {
-  const span = 0.16;
+  const span = SPAN;
   const start = 0.24 + index * span;
   const last = index === beats.length - 1;
   const opacity = useTransform(progress, [start, start + 0.04, start + span - 0.03, start + span], [0, 1, 1, last ? 1 : 0]);
