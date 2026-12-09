@@ -33,20 +33,23 @@ export function DearWorld() {
             </h2>
             <div className="mt-6 space-y-4 font-serif text-[clamp(17px,1.35vw,22px)] italic leading-[1.75em] text-ink/85">
               <p>
-                Somewhere in Sri Lanka, a group of students is already counting down to the day you land. We will
-                be the ones waving at arrivals, your name on a sign and a little too much excitement on our faces.
+                Somewhere in Sri Lanka, <Mark>a group of students is already counting down to the day you land</Mark>.
+                We will be the ones <Mark>waving at arrivals</Mark>, your name on a sign and a little too much excitement
+                on our faces.
               </p>
               <p>
-                However long you stay, we will find you work that matters, a home that feels like one, and a seat
-                at every table: rice and curry, eaten with your hands, the way it is meant to be.
+                However long you stay, we will find you <Mark>work that matters</Mark>, <Mark>a home that feels like
+                one</Mark>, and <Mark>a seat at every table</Mark>: rice and curry, eaten with your hands, the way it is
+                meant to be.
               </p>
               <p>
                 You will learn to say <span className="font-semibold not-italic">āyubōvan</span> and{" "}
                 <span className="font-semibold not-italic">vaṇakkam</span>. You will watch the sun rise from a
-                mountain and set into the sea. And when it is time to go, you will take a whole island of friends
-                home with you.
+                mountain and set into the sea. And when it is time to go, you will take a whole <Mark>island of friends home with you</Mark>.
               </p>
-              <p>We are sincerely waiting for you.</p>
+              <p className="text-[1.15em]">
+                We are <Mark>sincerely</Mark> waiting for you.
+              </p>
             </div>
             <p className="mt-6 font-serif text-[clamp(17px,1.35vw,22px)] italic text-ink/85">
               With love,
@@ -98,5 +101,14 @@ export function DearWorld() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** A highlighter stroke for the lines a skimming reader should still catch. */
+function Mark({ children }: { children: React.ReactNode }) {
+  return (
+    <strong className="font-semibold text-ink [box-decoration-break:clone] bg-[linear-gradient(transparent_58%,rgb(255_200_69/0.55)_58%)] [-webkit-box-decoration-break:clone]">
+      {children}
+    </strong>
   );
 }
