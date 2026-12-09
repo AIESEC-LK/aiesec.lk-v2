@@ -3,25 +3,22 @@
 import { useRef } from "react";
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import Link from "next/link";
-import { epPhotos as e, type PhotoAsset } from "@/constants/photos";
+import { islandPhotos as i, worldPhotos as w, type PhotoAsset } from "@/constants/photos";
 import { Photo } from "@/components/home/Photo";
 
-/** Exchange participants on the road, shown as a wall of travel snaps in three drifting columns. */
+/** Young people from around the world in Sri Lanka, as a wall of snaps in three drifting columns. */
 const columns: { photo: PhotoAsset; place: string }[][] = [
   [
-    { photo: e.giza, place: "Giza, Egypt" },
-    { photo: e.saigon, place: "Ho Chi Minh City" },
-    { photo: e.seoul, place: "Korea" },
+    { photo: i.gateGroup, place: "Out exploring" },
+    { photo: w.globalVillage, place: "Global Village" },
   ],
   [
-    { photo: e.halong, place: "Ha Long Bay" },
-    { photo: e.sunset, place: "Golden hour" },
-    { photo: e.taj, place: "Agra, India" },
+    { photo: i.bus, place: "On the road" },
+    { photo: i.prepSeminar, place: "Welcome seminar" },
   ],
   [
-    { photo: e.lanterns, place: "Night market" },
-    { photo: e.cafe, place: "Coffee stop" },
-    { photo: e.cycle, place: "Out cycling" },
+    { photo: w.dance, place: "Asia Pacific Summit" },
+    { photo: w.globalVillageTable, place: "A taste of home" },
   ],
 ];
 
@@ -100,7 +97,7 @@ function Copy() {
           Come to Sri Lanka
         </Link>
       </div>
-      <p className="mt-8 border-l-2 border-sun pl-4 text-sm text-white/75">Photos by our exchange participants, from wherever the year took them</p>
+      <p className="mt-8 border-l-2 border-sun pl-4 text-sm text-white/75">Exchange participants and delegates from across the world, here in Sri Lanka</p>
     </div>
   );
 }

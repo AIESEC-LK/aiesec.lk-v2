@@ -90,23 +90,18 @@ export const worldPhotos = {
   natconDance: world("natcon-dance", "Members in purple shirts dancing at the national conference"),
 } satisfies Record<string, PhotoAsset>;
 
-const ep = (name: string, alt: string): PhotoAsset => ({ name: `ep-${name}`, width: 1280, height: 1600, alt });
+const lk = (name: string, height: number, alt: string): PhotoAsset => ({ name: `lk-${name}`, width: 1280, height, alt });
 
-/** Exchange participants on the road, shared by the EPs themselves. */
-export const epPhotos = {
-  giza: ep("giza", "An exchange participant sitting on a wall in front of the pyramids of Giza"),
-  halong: ep("halong", "An exchange participant smiling on a boat in Ha Long Bay"),
-  lanterns: ep("lanterns", "An exchange participant under red lanterns on an old market street"),
-  saigon: ep("saigon", "An exchange participant outside the Saigon Central Post Office"),
-  sunset: ep("sunset", "An exchange participant taking a selfie against an orange sunset"),
-  taj: ep("taj", "An exchange participant with arms wide open in front of the Taj Mahal"),
-  seoul: ep("seoul", "An exchange participant in a winter coat on a grey day in Korea"),
-  cycle: ep("cycle", "An exchange participant taking a selfie while out cycling"),
-  cafe: ep("cafe", "An exchange participant smiling over coffee at a street cafe"),
-  pyramidPinch: {
-    name: "ep-pyramid-pinch",
-    width: 1280,
-    height: 964,
-    alt: "An exchange participant pretending to pinch the top of a pyramid",
-  },
+/** International exchange participants in Sri Lanka, from arrival to their first day at work. */
+export const islandPhotos = {
+  arrivals: lk("arrivals", 1707, "A member welcoming an exchange participant under the arrivals sign at the airport"),
+  arrivalsPair: lk("arrivals-pair", 960, "An exchange participant and her host smiling under the arrivals sign"),
+  beach: lk("beach", 960, "An exchange participant and a member taking a selfie on a Sri Lankan beach"),
+  gardenSelfie: lk("garden-selfie", 960, "A member and an exchange participant taking a selfie in front of a green wall"),
+  schoolVisit: lk("school-visit", 960, "Exchange participants with students and teachers at a school in Sri Lanka"),
+  gateGroup: lk("gate-group", 960, "Members and exchange participants taking a group selfie at a gate"),
+  bus: lk("bus", 1707, "A member and an exchange participant on a bus ride together"),
+  firstDay: lk("first-day", 992, "Exchange participants and members smiling on their first day at work at Pahan Piyasa"),
+  firstDayKoggala: lk("first-day-koggala", 1424, "An exchange participant with his hosts on his first day at work in Koggala"),
+  prepSeminar: lk("prep-seminar", 896, "Exchange participants and members together at an incoming preparation seminar"),
 } satisfies Record<string, PhotoAsset>;
