@@ -3,22 +3,22 @@
 import { useRef } from "react";
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import Link from "next/link";
-import { islandPhotos as i, worldPhotos as w, type PhotoAsset } from "@/constants/photos";
+import { congressPhotos as c, islandPhotos as i, type PhotoAsset } from "@/constants/photos";
 import { Photo } from "@/components/home/Photo";
 
 /** Young people from around the world in Sri Lanka, as a wall of snaps in three drifting columns. */
 const columns: { photo: PhotoAsset; place: string }[][] = [
   [
     { photo: i.gateGroup, place: "Out exploring" },
-    { photo: w.globalVillage, place: "Global Village" },
+    { photo: c.maskDance, place: "Sri Lankan Night" },
   ],
   [
     { photo: i.bus, place: "On the road" },
     { photo: i.prepSeminar, place: "Welcome seminar" },
   ],
   [
-    { photo: w.dance, place: "Asia Pacific Summit" },
-    { photo: w.globalVillageTable, place: "A taste of home" },
+    { photo: c.friends, place: "International Congress" },
+    { photo: c.dinner, place: "A taste of home" },
   ],
 ];
 

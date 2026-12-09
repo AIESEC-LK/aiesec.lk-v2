@@ -83,10 +83,6 @@ const world = (name: string, alt: string): PhotoAsset => ({ name, width: 1280, h
 
 /** Asia Pacific Summit 2023 and NatCon 2023, hosted in Sri Lanka (AIESEC in Sri Lanka on Flickr). */
 export const worldPhotos = {
-  dance: world("world-dance", "Delegates from across Asia Pacific dancing together at the Asia Pacific Summit in Sri Lanka"),
-  globalVillage: world("global-village", "Delegates in kimonos laughing together at the Global Village"),
-  globalVillageTable: world("global-village-table", "Delegates sharing food and gifts from home at a Global Village table"),
-  apacGroup: world("apac-group", "A large group of Sri Lankan and international delegates posing with flags"),
   natconDance: world("natcon-dance", "Members in purple shirts dancing at the national conference"),
 } satisfies Record<string, PhotoAsset>;
 
@@ -104,4 +100,18 @@ export const islandPhotos = {
   firstDay: lk("first-day", 992, "Exchange participants and members smiling on their first day at work at Pahan Piyasa"),
   firstDayKoggala: lk("first-day-koggala", 1424, "An exchange participant with his hosts on his first day at work in Koggala"),
   prepSeminar: lk("prep-seminar", 896, "Exchange participants and members together at an incoming preparation seminar"),
+} satisfies Record<string, PhotoAsset>;
+
+const ic = (name: string, alt: string): PhotoAsset => ({ name: `ic-${name}`, width: 1280, height: 853, alt });
+
+/** AIESEC International Congress 2025, hosted by Sri Lanka. Photos by AIESEC International on Flickr. */
+export const congressPhotos = {
+  friends: ic("friends", "Four delegates from around the world laughing together at the International Congress in Sri Lanka"),
+  dinner: ic("dinner", "Delegates sharing a Sri Lankan dinner around a table"),
+  laugh: ic("laugh", "An international delegate laughing with friends on the conference floor"),
+  selfie: ic("selfie", "Two delegates in yellow shirts taking a selfie together"),
+  cheer: ic("cheer", "A crowd of delegates cheering and laughing during a session"),
+  welcomeWalk: ic("welcome-walk", "A Sri Lankan host in a suit walking with international delegates into the congress"),
+  maskDance: ic("mask-dance", "A traditional Sri Lankan mask dancer performing at Sri Lankan Night"),
+  game: ic("game", "Delegates from different countries leaning in over a table game"),
 } satisfies Record<string, PhotoAsset>;
