@@ -83,10 +83,30 @@ const world = (name: string, alt: string): PhotoAsset => ({ name, width: 1280, h
 
 /** Asia Pacific Summit 2023 and NatCon 2023, hosted in Sri Lanka (AIESEC in Sri Lanka on Flickr). */
 export const worldPhotos = {
-  arrival: world("world-arrival", "An international delegate being welcomed with a garland by a host in a sari as the bus arrives"),
   dance: world("world-dance", "Delegates from across Asia Pacific dancing together at the Asia Pacific Summit in Sri Lanka"),
   globalVillage: world("global-village", "Delegates in kimonos laughing together at the Global Village"),
   globalVillageTable: world("global-village-table", "Delegates sharing food and gifts from home at a Global Village table"),
   apacGroup: world("apac-group", "A large group of Sri Lankan and international delegates posing with flags"),
   natconDance: world("natcon-dance", "Members in purple shirts dancing at the national conference"),
+} satisfies Record<string, PhotoAsset>;
+
+const ep = (name: string, alt: string): PhotoAsset => ({ name: `ep-${name}`, width: 1280, height: 1600, alt });
+
+/** Exchange participants on the road, shared by the EPs themselves. */
+export const epPhotos = {
+  giza: ep("giza", "An exchange participant sitting on a wall in front of the pyramids of Giza"),
+  halong: ep("halong", "An exchange participant smiling on a boat in Ha Long Bay"),
+  lanterns: ep("lanterns", "An exchange participant under red lanterns on an old market street"),
+  saigon: ep("saigon", "An exchange participant outside the Saigon Central Post Office"),
+  sunset: ep("sunset", "An exchange participant taking a selfie against an orange sunset"),
+  taj: ep("taj", "An exchange participant with arms wide open in front of the Taj Mahal"),
+  seoul: ep("seoul", "An exchange participant in a winter coat on a grey day in Korea"),
+  cycle: ep("cycle", "An exchange participant taking a selfie while out cycling"),
+  cafe: ep("cafe", "An exchange participant smiling over coffee at a street cafe"),
+  pyramidPinch: {
+    name: "ep-pyramid-pinch",
+    width: 1280,
+    height: 964,
+    alt: "An exchange participant pretending to pinch the top of a pyramid",
+  },
 } satisfies Record<string, PhotoAsset>;
