@@ -67,7 +67,7 @@ export const programmes: Programme[] = [
     duration: "6 weeks to a year",
     href: links.igvSearch,
     cta: "Search projects",
-    photo: islandPhotos.firstDayKoggala,
+    photo: congressPhotos.nightDance,
   },
   {
     id: "igt",

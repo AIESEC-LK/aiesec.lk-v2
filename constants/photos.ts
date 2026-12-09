@@ -91,7 +91,6 @@ const lk = (name: string, height: number, alt: string): PhotoAsset => ({ name: `
 /** International exchange participants in Sri Lanka, from arrival to their first day at work. */
 export const islandPhotos = {
   arrivals: lk("arrivals", 1707, "A member welcoming an exchange participant under the arrivals sign at the airport"),
-  arrivalsPair: lk("arrivals-pair", 960, "An exchange participant and her host smiling under the arrivals sign"),
   beach: lk("beach", 960, "An exchange participant and a member taking a selfie on a Sri Lankan beach"),
   gardenSelfie: lk("garden-selfie", 960, "A member and an exchange participant taking a selfie in front of a green wall"),
   schoolVisit: lk("school-visit", 960, "Exchange participants with students and teachers at a school in Sri Lanka"),
@@ -113,5 +112,11 @@ export const congressPhotos = {
   cheer: ic("cheer", "A crowd of delegates cheering and laughing during a session"),
   welcomeWalk: ic("welcome-walk", "A Sri Lankan host in a suit walking with international delegates into the congress"),
   maskDance: ic("mask-dance", "A traditional Sri Lankan mask dancer performing at Sri Lankan Night"),
+  sarongPair: ic("sarong-pair", "Two international delegates in Sri Lankan sarongs smiling at Sri Lankan Night"),
+  batikTrio: ic("batik-trio", "Three delegates, one in a Sri Lankan batik shirt, at Sri Lankan Night"),
+  nightDance: ic("night-dance", "International delegates dancing on the lawn at Sri Lankan Night"),
+  maskYellow: ic("mask-yellow", "A Sri Lankan mask dancer in yellow and red performing for delegates at night"),
+  dancersBw: ic("dancers-bw", "Black and white photo of two traditional Sri Lankan dancers in masks"),
+  clapping: ic("clapping", "Delegates from different countries clapping together in the hall"),
   game: ic("game", "Delegates from different countries leaning in over a table game"),
 } satisfies Record<string, PhotoAsset>;

@@ -3,13 +3,14 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { albumPhotos as a, featurePhotos as f, worldPhotos as w, type PhotoAsset } from "@/constants/photos";
+import { albumPhotos as a, congressPhotos as c, featurePhotos as f, worldPhotos as w, type PhotoAsset } from "@/constants/photos";
 import { links } from "@/constants/site";
 import { Photo } from "@/components/home/Photo";
 
+/** National conference moments interleaved with the International Congress we hosted. */
 const flyers: PhotoAsset[] = [
-  a.cheer, a.selfieCrowd, a.stageDance, a.walkingTogether, a.courtyardCrowd, a.whiteShirtDance,
-  a.greenDance, a.greenJerseys, w.natconDance, a.redCrowd, a.danceSmile, a.phoneHuddle,
+  a.cheer, c.laugh, a.stageDance, c.maskYellow, a.walkingTogether, c.game, a.greenJerseys, c.clapping,
+  w.natconDance, c.dancersBw, a.danceSmile, c.friends, a.phoneHuddle, c.cheer,
 ];
 
 /** Finale: the photos fly past like a tunnel, then the page hands over to the reader. */
