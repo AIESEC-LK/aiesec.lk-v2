@@ -129,7 +129,7 @@ export default function Footer() {
           AIESEC in Sri Lanka
         </p>
 
-        <div className="grid gap-3 border-t border-white/15 py-8 pb-24 text-sm text-white/60 md:grid-cols-3 md:items-center md:pb-8 md:pr-20">
+        <div className="grid gap-3 border-t border-white/15 py-8 pb-44 text-sm text-white/60 md:grid-cols-3 md:items-center md:pb-8 md:pr-20">
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>&copy; {new Date().getFullYear()} AIESEC in Sri Lanka. All rights reserved.</span>
             <BackToTopLink />
@@ -140,9 +140,11 @@ export default function Footer() {
             </a>
           </p>
           <p className="md:text-right">
-            <a href={credits.photographyUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
-              {credits.photography}
-            </a>
+            Photos and videos by{" "}
+            <a href={credits.photographyUrl} target="_blank" rel="noopener noreferrer" className="text-white/85 hover:text-white hover:underline">
+              NST
+            </a>{" "}
+            and their original owners. All credit to them.
           </p>
         </div>
       </div>

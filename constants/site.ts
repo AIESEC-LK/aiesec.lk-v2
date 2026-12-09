@@ -44,6 +44,6 @@ export const vision = {
 export const credits = {
   build: "Built by MCVP CXO & IM 26.27",
   buildUrl: "https://devteam.aiesec.lk",
-  photography: "Photos and videos by NST",
+  photography: "Photos and videos by NST and their original owners",
   photographyUrl: "https://nextgenstorytellers.aiesec.lk",
 } as const;
