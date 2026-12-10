@@ -124,19 +124,15 @@ export default function Footer() {
 
         <p
           aria-hidden
-          className="mt-20 select-none whitespace-nowrap font-display text-[clamp(2.4rem,9.6vw,9rem)] font-black uppercase leading-[0.8] text-white/[0.07] [font-stretch:68%] md:mt-28"
+          className="mt-20 select-none whitespace-nowrap text-center font-display text-[clamp(2.4rem,9.6vw,9rem)] font-black uppercase leading-[0.8] text-white/[0.07] [font-stretch:68%] md:mt-28"
         >
           AIESEC in Sri Lanka
         </p>
 
-        <div className="grid gap-3 border-t border-white/15 py-8 pb-44 text-sm text-white/60 md:grid-cols-3 md:items-center md:pb-8 md:pr-20">
-          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>&copy; {new Date().getFullYear()} AIESEC in Sri Lanka. All rights reserved.</span>
-            <BackToTopLink />
-          </p>
-          <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 md:justify-center">
+        <div className="flex flex-col gap-4 border-t border-white/15 py-8 pb-44 text-sm text-white/60 md:items-center md:px-20 md:pb-8 md:text-center">
+          <p className="flex flex-wrap items-center gap-x-1.5 gap-y-2 md:justify-center xl:flex-nowrap xl:whitespace-nowrap">
             Made with
-            <svg viewBox="0 0 24 24" aria-label="love" role="img" className="love-heart h-4 w-4 fill-[#ff5c8a]">
+            <svg viewBox="0 0 24 24" aria-label="love" role="img" className="love-heart h-4 w-4 shrink-0 fill-[#ff5c8a]">
               <path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.6 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z" />
             </svg>
             by
@@ -147,13 +143,18 @@ export default function Footer() {
               <span aria-hidden className="dev-caret" />
             </a>
             of AIESEC in Sri Lanka
+            <span aria-hidden className="mx-2 h-1 w-1 rounded-full bg-white/30 max-md:hidden" />
+            <span className="max-md:basis-full">
+              Photos and videos by{" "}
+              <a href={credits.photographyUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-white/85 hover:text-white hover:underline">
+                NST
+              </a>{" "}
+              and their original owners. All credit to them.
+            </span>
           </p>
-          <p className="md:text-right">
-            Photos and videos by{" "}
-            <a href={credits.photographyUrl} target="_blank" rel="noopener noreferrer" className="text-white/85 hover:text-white hover:underline">
-              NST
-            </a>{" "}
-            and their original owners. All credit to them.
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-white/45 md:justify-center">
+            <span>&copy; {new Date().getFullYear()} AIESEC in Sri Lanka. All rights reserved.</span>
+            <BackToTopLink />
           </p>
         </div>
       </div>
