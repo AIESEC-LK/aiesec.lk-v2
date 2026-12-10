@@ -6,93 +6,86 @@ import { entities } from "@/constants/entities";
 type Entity = (typeof entities)[number];
 
 /** Pixels per second the row drifts on its own. */
-const SPEED = 30;
-/** How long the row waits after the visitor lets go before drifting again. */
-const RESUME_MS = 1800;
+const SPEED = 48;
+/** While a mouse rests on the row it keeps moving, just slower, so a card can be read. */
+const HOVER_SPEED = 16;
+/** How long the row waits after a drag or swipe before drifting again. */
+const RESUME_MS = 1400;
 
 /**
- * One row of entity cards, in the official order, that drifts slowly and loops without a seam.
- * Visitors can swipe it on touch, drag it with a mouse, or scroll it with a trackpad; it pauses
- * while they do and picks up again afterwards.
+ * One row of entity cards, in the official order, that slides on its own and loops without a
+ * seam, so every chapter gets its turn. It is moved with a transform (smooth at any speed) and
+ * can still be dragged with a mouse or swiped on touch.
  */
 export function EntitySlider() {
-  const ref = useRef<HTMLDivElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const box = viewport.current;
+    const row = track.current;
+    if (!box || !row) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let raf = 0;
     let last = 0;
-    let pos = el.scrollLeft;
-    let pausedUntil = 0;
+    let x = 0;
     let hovering = false;
     let dragging = false;
+    let pointerId = -1;
     let dragX = 0;
-    let dragStart = 0;
     let moved = 0;
+    let pausedUntil = 0;
 
-    const half = () => el.scrollWidth / 2;
-    const wrap = () => {
+    const half = () => row.scrollWidth / 2;
+    const place = () => {
       const h = half();
-      if (h <= 0) return;
-      if (el.scrollLeft >= h) el.scrollLeft -= h;
-      else if (el.scrollLeft <= 0) el.scrollLeft += h;
-    };
-    const pause = (ms = RESUME_MS) => {
-      pausedUntil = performance.now() + ms;
+      if (h > 0) {
+        while (x <= -h) x += h;
+        while (x > 0) x -= h;
+      }
+      row.style.transform = `translate3d(${x}px,0,0)`;
     };
 
     const tick = (t: number) => {
       const dt = last ? Math.min(t - last, 64) : 0;
       last = t;
-      if (!reduce && !hovering && !dragging && t > pausedUntil && document.visibilityState === "visible") {
-        // Keep a float position so slow speeds still move on high-density screens.
-        pos += (SPEED * dt) / 1000;
-        el.scrollLeft = pos;
-        wrap();
-        pos = el.scrollLeft + (pos % 1);
-      } else {
-        pos = el.scrollLeft;
+      if (!dragging && t > pausedUntil) {
+        const speed = reduce ? 10 : hovering ? HOVER_SPEED : SPEED;
+        x -= (speed * dt) / 1000;
+        place();
       }
       raf = requestAnimationFrame(tick);
     };
-    el.scrollLeft = 1;
     raf = requestAnimationFrame(tick);
 
-    const onScroll = () => wrap();
-    const onWheel = () => pause();
-    const onEnter = () => (hovering = true);
-    const onLeave = () => {
-      hovering = false;
-      dragging = false;
-      el.classList.remove("cursor-grabbing");
+    const onEnter = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") hovering = true;
     };
-    const onTouch = () => pause(RESUME_MS + 600);
-
-    // Mouse drag. Touch already scrolls natively, so it is left to the browser.
+    const onLeave = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") hovering = false;
+    };
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
       dragging = true;
+      pointerId = e.pointerId;
       dragX = e.clientX;
-      dragStart = el.scrollLeft;
       moved = 0;
-      el.classList.add("cursor-grabbing");
+      box.classList.add("cursor-grabbing");
     };
     const onMove = (e: PointerEvent) => {
-      if (!dragging) return;
+      if (!dragging || e.pointerId !== pointerId) return;
       const dx = e.clientX - dragX;
-      moved = Math.max(moved, Math.abs(dx));
-      el.scrollLeft = dragStart - dx;
-      wrap();
-      dragStart = el.scrollLeft + dx;
+      dragX = e.clientX;
+      moved += Math.abs(dx);
+      x += dx;
+      place();
     };
-    const onUp = () => {
-      if (!dragging) return;
+    const onUp = (e: PointerEvent) => {
+      if (!dragging || e.pointerId !== pointerId) return;
       dragging = false;
-      el.classList.remove("cursor-grabbing");
-      pause();
+      box.classList.remove("cursor-grabbing");
+      pausedUntil = performance.now() + RESUME_MS;
     };
     // Swallow the click that ends a drag so cards never act on it.
     const onClick = (e: MouseEvent) => {
@@ -100,38 +93,36 @@ export function EntitySlider() {
       moved = 0;
     };
 
-    el.addEventListener("scroll", onScroll, { passive: true });
-    el.addEventListener("wheel", onWheel, { passive: true });
-    el.addEventListener("pointerenter", onEnter);
-    el.addEventListener("pointerleave", onLeave);
-    el.addEventListener("touchstart", onTouch, { passive: true });
-    el.addEventListener("pointerdown", onDown);
+    box.addEventListener("pointerenter", onEnter);
+    box.addEventListener("pointerleave", onLeave);
+    box.addEventListener("pointerdown", onDown);
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
-    el.addEventListener("click", onClick, true);
+    window.addEventListener("pointercancel", onUp);
+    box.addEventListener("click", onClick, true);
     return () => {
       cancelAnimationFrame(raf);
-      el.removeEventListener("scroll", onScroll);
-      el.removeEventListener("wheel", onWheel);
-      el.removeEventListener("pointerenter", onEnter);
-      el.removeEventListener("pointerleave", onLeave);
-      el.removeEventListener("touchstart", onTouch);
-      el.removeEventListener("pointerdown", onDown);
+      box.removeEventListener("pointerenter", onEnter);
+      box.removeEventListener("pointerleave", onLeave);
+      box.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
-      el.removeEventListener("click", onClick, true);
+      window.removeEventListener("pointercancel", onUp);
+      box.removeEventListener("click", onClick, true);
     };
   }, []);
 
   return (
     <div
-      ref={ref}
+      ref={viewport}
       aria-hidden
-      className="no-scrollbar flex cursor-grab touch-pan-x select-none gap-4 overflow-x-auto overscroll-x-contain py-2 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]"
+      className="cursor-grab touch-pan-y select-none overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]"
     >
-      {[...entities, ...entities].map((entity, i) => (
-        <EntityCard key={`${entity.name}-${i}`} entity={entity} />
-      ))}
+      <div ref={track} className="flex w-max gap-4 pr-4 will-change-transform">
+        {[...entities, ...entities].map((entity, i) => (
+          <EntityCard key={`${entity.name}-${i}`} entity={entity} />
+        ))}
+      </div>
     </div>
   );
 }
