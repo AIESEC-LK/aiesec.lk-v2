@@ -12,7 +12,7 @@ export const faqs = [
   {
     question: "What are the exchange programs?",
     answer:
-      "AIESEC offers three types of exchanges: Global Volunteer (volunteer projects), Global Talent (professional internships), and Global Teacher (teaching opportunities). All programs are available in 110+ countries.",
+      "AIESEC offers three types of exchanges: Global Volunteer (volunteer projects), Global Talent (professional internships), and Global Teacher (teaching opportunities). All programs are available in 100+ countries.",
   },
   {
     question: "How can my company partner with AIESEC?",
@@ -27,6 +27,6 @@ export const faqs = [
   {
     question: "What is the duration of exchange programs?",
     answer:
-      "Exchange programs typically range from 6 weeks to 18 months, depending on the program type. Global Volunteer projects are usually 6-8 weeks, while Global Talent internships can be 6-18 months.",
+      "Exchange programs typically range from 4 weeks to 18 months, depending on the program type. Global Volunteer projects run for 4 or 6 weeks, while Global Talent internships can be 6-18 months.",
   },
 ];
