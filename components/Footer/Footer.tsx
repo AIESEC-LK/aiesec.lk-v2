@@ -134,10 +134,19 @@ export default function Footer() {
             <span>&copy; {new Date().getFullYear()} AIESEC in Sri Lanka. All rights reserved.</span>
             <BackToTopLink />
           </p>
-          <p className="md:text-center">
-            <a href={credits.buildUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-white/85 hover:text-white hover:underline">
-              {credits.build}
+          <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 md:justify-center">
+            Made with
+            <svg viewBox="0 0 24 24" aria-label="love" role="img" className="love-heart h-4 w-4 fill-[#ff5c8a]">
+              <path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.6 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z" />
+            </svg>
+            by
+            <a href={credits.buildUrl} target="_blank" rel="noopener noreferrer" className="dev-tag" aria-label="Dev.Team, opens in a new tab">
+              <span aria-hidden className="text-sun">&lt;/</span>
+              Dev.Team
+              <span aria-hidden className="text-sun">&gt;</span>
+              <span aria-hidden className="dev-caret" />
             </a>
+            of AIESEC in Sri Lanka
           </p>
           <p className="md:text-right">
             Photos and videos by{" "}

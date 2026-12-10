@@ -42,7 +42,7 @@ export const vision = {
 } as const;
 
 export const credits = {
-  build: "Built by IM Sri Lanka",
+  build: "Made with love by Dev.Team of AIESEC in Sri Lanka",
   buildUrl: "https://devteam.aiesec.lk",
   photography: "Photos and videos by NST and their original owners",
   photographyUrl: "https://nextgenstorytellers.aiesec.lk",
