@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { albumPhotos as a, spotlightPhotos as s, type PhotoAsset } from "@/constants/photos";
 import { Photo } from "@/components/home/Photo";
@@ -12,38 +12,53 @@ const reasons: { word: string; note: string; photo: PhotoAsset; tilt: number }[]
   { word: "Empowering others", note: "lift the people around you", photo: s.rajarataLineDance, tilt: 4 },
 ];
 
-/** A pinned blue world: the four qualities of the AIESEC leadership model travel sideways, letter by letter. */
+/** Degrees between neighbouring qualities on the wheel, and the wheel's radius in viewport heights. */
+const STEP = 55;
+const RADIUS = 150;
+/** The rim runs this far below the cards, so they look like they ride on top of the wheel. */
+const RIM_GAP = 36;
+
+/**
+ * A pinned blue world where the four qualities of the AIESEC leadership model ride a giant
+ * wheel: each one rises from the right, rests upright in the middle while you read it, then
+ * tips away to the left as the next one comes over the top.
+ */
 export function WhyWeExist() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [distance, setDistance] = useState(0);
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const track = trackRef.current;
-      if (track) setDistance(Math.max(0, track.scrollWidth - window.innerWidth));
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
+
   const introOpacity = useTransform(p, [0, 0.1, 0.16], [1, 1, 0]);
   const introScale = useTransform(p, [0.08, 0.16], [1, 0.9]);
-  const x = useTransform(p, [0.14, 0.78], [0, -distance]);
+  // Turn, rest, turn, rest: each quality pauses at the top long enough to be read.
+  const turn = useTransform(
+    p,
+    [0.12, 0.22, 0.32, 0.4, 0.5, 0.58, 0.68, 0.76],
+    [-1, 0, 0, 1, 1, 2, 2, 3],
+  );
+  const rim = useTransform(turn, (t) => `${-t * STEP}deg`);
 
   if (reduce) return <StaticReasons />;
 
   return (
-    <section
-      ref={ref}
-      aria-labelledby="why-heading"
-      className="sheet relative z-10 -mt-[100vh] h-[480vh] bg-blue text-white"
-    >
+    <section ref={ref} aria-labelledby="why-heading" className="sheet relative z-10 -mt-[100vh] h-[480vh] bg-blue text-white">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div aria-hidden className="grain absolute inset-0 opacity-40" />
+
+        {/* The wheel itself: a faint dotted rim and spokes turning under the cards. */}
+        <motion.div
+          aria-hidden
+          style={{ rotate: rim, width: `${(RADIUS + RIM_GAP) * 2}vh`, height: `${(RADIUS + RIM_GAP) * 2}vh`, top: `calc(50% + ${RADIUS}vh)` }}
+          className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-dashed border-white/20"
+        >
+          {Array.from({ length: 12 }, (_, k) => (
+            <span
+              key={k}
+              className="absolute left-1/2 top-0 h-1/2 w-px origin-bottom bg-white/10"
+              style={{ rotate: `${k * 30}deg` }}
+            />
+          ))}
+        </motion.div>
 
         <motion.div
           style={{ opacity: introOpacity, scale: introScale }}
@@ -64,69 +79,63 @@ export function WhyWeExist() {
           </h2>
         </motion.div>
 
-        <motion.div
-          ref={trackRef}
-          style={{ x }}
-          className="absolute left-0 top-1/2 flex w-max -translate-y-1/2 items-center gap-[6vh] pl-[100vw] pr-[20vw]"
-        >
-          {reasons.map((reason, i) => (
-            <Reason key={reason.word} reason={reason} index={i} progress={p} />
-          ))}
-        </motion.div>
+        {reasons.map((reason, i) => (
+          <Reason key={reason.word} reason={reason} index={i} turn={turn} />
+        ))}
       </div>
     </section>
   );
 }
 
-function Reason({
-  reason,
-  index,
-  progress,
-}: {
-  reason: (typeof reasons)[number];
-  index: number;
-  progress: MotionValue<number>;
-}) {
-  const start = 0.18 + index * 0.14;
-  // Break only after spaces and hyphens, so a long quality wraps cleanly on phones.
+function Reason({ reason, index, turn }: { reason: (typeof reasons)[number]; index: number; turn: MotionValue<number> }) {
+  const angle = useTransform(turn, (t) => (index - t) * STEP);
+  const x = useTransform(angle, (deg) => `${(Math.sin((deg * Math.PI) / 180) * RADIUS).toFixed(2)}vh`);
+  const y = useTransform(angle, (deg) => `${((1 - Math.cos((deg * Math.PI) / 180)) * RADIUS).toFixed(2)}vh`);
+  const rotate = useTransform(angle, (deg) => `${deg.toFixed(2)}deg`);
+  const opacity = useTransform(angle, (deg) => Math.round(Math.max(0, Math.min(1, 1 - (Math.abs(deg) - 50) / 30)) * 1000) / 1000);
+
+  // Break only after spaces and hyphens, so a long quality wraps cleanly.
   const tokens = reason.word.split(/(?<=[- ])/);
   let n = 0;
   return (
-    <div className="relative flex items-center gap-[3vh] max-md:w-[84vw] max-md:flex-col max-md:items-start max-md:gap-[4vh]">
-      <span className="absolute left-0 -top-[20vh] font-display max-md:-top-[8vh] text-[6vh] font-black text-white/35 [font-stretch:70%]">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-      <p className="whitespace-nowrap font-display text-[min(24vh,17vw)] font-black uppercase leading-[0.8] tracking-[-0.02em] [font-stretch:72%] max-md:whitespace-normal max-md:text-[16vw] max-md:leading-[0.85]">
-        {tokens.map((token) => (
-          <span key={token} className="inline-block whitespace-nowrap">
-            {token.split("").map((ch) => {
-              const at = start + n++ * 0.008;
-              return (
-                <Letter key={at} progress={progress} at={at}>
-                  {ch}
-                </Letter>
-              );
-            })}
-          </span>
-        ))}
-      </p>
+    <motion.div
+      style={{ x, y, rotate, opacity }}
+      className="absolute left-1/2 top-1/2 -ml-[min(560px,45vw)] -mt-[32vh] flex h-[64vh] w-[min(1120px,90vw)] items-center gap-[5vh] max-md:flex-col max-md:items-start max-md:justify-center max-md:gap-[3vh]"
+    >
+      <div className="min-w-0 flex-1">
+        <span className="block font-display text-[6vh] font-black text-white/35 [font-stretch:70%]">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <p className="font-display text-[min(17vh,10.5vw)] font-black uppercase leading-[0.82] tracking-[-0.02em] [font-stretch:72%] max-md:text-[15vw]">
+          {tokens.map((token) => (
+            <span key={token} className="inline-block whitespace-nowrap">
+              {token.split("").map((ch) => {
+                const at = index - 0.4 + n++ * 0.018;
+                return (
+                  <Letter key={at} turn={turn} at={at}>
+                    {ch}
+                  </Letter>
+                );
+              })}
+            </span>
+          ))}
+        </p>
+        <p className="mt-[2.5vh] font-serif text-[clamp(20px,3.4vh,34px)] italic leading-tight text-white/90">{reason.note}</p>
+      </div>
       <figure
-        className="relative aspect-square w-[44vh] shrink-0 rounded-[22%] shadow-[-1.4vh_1.6vh_0_#0257b5] max-md:ml-[6vw] max-md:w-[min(62vw,34vh)]"
+        className="relative aspect-square w-[40vh] shrink-0 rounded-[22%] shadow-[-1.4vh_1.6vh_0_#0257b5] max-md:ml-[4vw] max-md:w-[min(56vw,30vh)]"
         style={{ rotate: `${reason.tilt}deg` }}
       >
-        <Photo photo={reason.photo} sizes="44vh" className="h-full w-full rounded-[22%] object-cover" />
+        <Photo photo={reason.photo} sizes="40vh" className="h-full w-full rounded-[22%] object-cover" />
         <span aria-hidden className="tape absolute -top-[5%] left-1/2 h-[16%] w-[62%] -translate-x-1/2 -rotate-3" />
-        <figcaption className="absolute -bottom-[16vh] left-[10%] w-[34vh] font-serif text-[3.4vh] italic leading-tight text-white max-md:-bottom-[12vh] max-md:w-[60vw] max-md:text-[2.6vh]">
-          {reason.note}
-        </figcaption>
       </figure>
-    </div>
+    </motion.div>
   );
 }
 
-function Letter({ children, progress, at }: { children: string; progress: MotionValue<number>; at: number }) {
-  const y = useTransform(progress, [at - 0.06, at], ["60%", "0%"]);
-  const opacity = useTransform(progress, [at - 0.06, at], [0, 1]);
+function Letter({ children, turn, at }: { children: string; turn: MotionValue<number>; at: number }) {
+  const y = useTransform(turn, [at - 0.3, at], ["60%", "0%"]);
+  const opacity = useTransform(turn, [at - 0.3, at], [0, 1]);
   return (
     <motion.span style={{ y, opacity }} className="inline-block whitespace-pre">
       {children}
