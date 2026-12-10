@@ -9,7 +9,6 @@ import {
   useMotionTemplate,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
   type MotionStyle,
   type MotionValue,
@@ -26,9 +25,9 @@ import { entities } from "@/constants/entities";
 import { Photo } from "@/components/home/Photo";
 
 /**
- * Each scene (the intro, then every number) gets its own set of big photos that float up past the
- * copy as you scroll. Nearer photos are larger and rise faster, farther ones drift slower, so the
- * page reads as depth. Scroll is eased through a spring, so it floats rather than races.
+ * The numbers stay pinned while one continuous stream of big photos scrolls up past them, like the
+ * page itself. Each number's photos cross the middle of the screen while it shows; nearer photos
+ * are larger and move a touch faster, farther ones a touch slower, so the stream has depth.
  */
 const scenes: PhotoAsset[][] = [
   // From campus to the world
@@ -65,18 +64,16 @@ export function FirstSteps() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
-  // The photos ride an eased copy of scroll, so they float a beat behind the page.
-  const smooth = useSpring(p, { stiffness: 60, damping: 20, mass: 0.7, restDelta: 0.0001 });
   const introOpacity = useTransform(p, [0, 0.05, 0.18, 0.22], [0, 1, 1, 0]);
   const introY = useTransform(p, [0.18, 0.22], ["0%", "-20%"]);
 
   if (reduce) return <StaticSteps />;
 
   return (
-    <section ref={ref} aria-labelledby="steps-heading" className="sheet relative z-30 -mt-[100vh] h-[620vh] bg-paper text-ink">
+    <section ref={ref} aria-labelledby="steps-heading" className="sheet relative z-30 -mt-[100vh] h-[700vh] bg-paper text-ink">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {scenes.map((photos, k) => (
-          <Gallery key={k} photos={photos} scene={k} progress={p} smooth={smooth} {...windows[k]} />
+          <Gallery key={k} photos={photos} scene={k} progress={p} {...windows[k]} />
         ))}
 
         <motion.div
@@ -127,10 +124,12 @@ const mobileSlots: Slot[] = [
   { x: 30, y: -14, w: 32, depth: 0.55 },
   { x: 28, y: 98, w: 34, depth: 0.6 },
 ];
-/** How far a photo of depth 1 travels across its scene, in vh. Close to scroll speed: it floats, never races. */
-const TRAVEL = 58;
-/** Photos arrive just before their number and leave just after, with a short breath between sets. */
-const PAD = 0.012;
+/** Photos per number. Six keeps the stream generous without crowding the copy. */
+const PER_SCENE = 6;
+/** How much scroll the pinned section spans, in vh (its height minus one screen). */
+const SCROLL_VH = 600;
+/** Depth becomes a speed close to the page's own (0.8x to 1.2x), so it reads as real scrolling. */
+const speed = (depth: number) => 0.8 + ((depth - 0.55) / 0.7) * 0.4;
 
 function Gallery({
   photos,
@@ -139,7 +138,6 @@ function Gallery({
   to,
   last,
   progress,
-  smooth,
 }: {
   photos: PhotoAsset[];
   scene: number;
@@ -147,13 +145,15 @@ function Gallery({
   to: number;
   last: boolean;
   progress: MotionValue<number>;
-  smooth: MotionValue<number>;
 }) {
+  // Each set passes through the middle of the screen while its number is showing. The last number
+  // holds until the section ends, so its photos arrive later to keep it full to the end.
+  const centre = scene === 0 ? 0.11 : last ? (from + to) / 2 : from + Math.min(0.08, (to - from) / 2);
   // Mirror every other scene so each number gets a fresh arrangement.
   const mirror = scene % 2 === 1;
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
-      {photos.map((photo, k) => (
+      {photos.slice(0, PER_SCENE).map((photo, k) => (
         <FloatingPhoto
           key={photo.name}
           photo={photo}
@@ -161,12 +161,8 @@ function Gallery({
           mobile={mobileSlots[k % mobileSlots.length]}
           mirror={mirror}
           tilt={(k % 2 ? 1 : -1) * (1 + (k % 3) * 0.6)}
-          from={from}
-          to={to}
-          last={last}
-          first={scene === 0}
+          centre={centre}
           progress={progress}
-          smooth={smooth}
         />
       ))}
     </div>
@@ -179,39 +175,22 @@ function FloatingPhoto({
   mobile,
   mirror,
   tilt,
-  from,
-  to,
-  last,
-  first,
+  centre,
   progress,
-  smooth,
 }: {
   photo: PhotoAsset;
   desktop: Slot;
   mobile: Slot;
   mirror: boolean;
   tilt: number;
-  from: number;
-  to: number;
-  last: boolean;
-  first: boolean;
+  centre: number;
   progress: MotionValue<number>;
-  smooth: MotionValue<number>;
 }) {
   const depth = desktop.depth;
-  const a = first ? from : from - PAD;
-  const b = last ? 1 : to + PAD;
-  // Rise through the frame on the eased scroll, faster the nearer it is. The last scene comes to rest.
-  const y = useTransform(smooth, [a, b], [TRAVEL * depth, last ? 0 : -TRAVEL * depth]);
-  const rotate = useTransform(smooth, [a, b], [tilt, last ? tilt * 0.4 : -tilt * 0.4]);
-  const fade = 0.04;
-  const opacity = useTransform(
-    progress,
-    last ? [a, a + fade] : [a, a + fade, b - fade, b],
-    last ? [0, 1] : [0, 1, 1, 0],
-    { ease: easeInOut },
-  );
-  const transform = useMotionTemplate`translate3d(0, ${y}vh, 0) rotate(${rotate}deg)`;
+  const rate = speed(depth);
+  // Sits at its slot at the scene's centre and scrolls up with the page, a touch faster or slower by depth.
+  const y = useTransform(progress, (v) => Math.round((centre - v) * SCROLL_VH * rate * 100) / 100);
+  const transform = useMotionTemplate`translate3d(0, ${y}vh, 0) rotate(${tilt}deg)`;
   const near = depth >= 1;
   const mx = (slot: Slot) => (mirror ? 100 - slot.x - slot.w : slot.x);
 
@@ -220,7 +199,6 @@ function FloatingPhoto({
       style={
         {
           transform,
-          opacity,
           zIndex: Math.round(depth * 10),
           "--x": `${mx(desktop)}vw`,
           "--y": `${desktop.y}vh`,
