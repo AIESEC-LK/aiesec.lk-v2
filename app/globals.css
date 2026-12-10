@@ -362,24 +362,6 @@ html {
   .partner-wall li[aria-hidden] { display: none; }
 }
 
-/* The orbiting photo rings around the numbers. */
-.ring-stage {
-  --ring-r: min(40vw, 66vh);
-  --ring-card: clamp(120px, 10.5vw, 190px);
-}
-@media (max-width: 767px) {
-  .ring-stage {
-    --ring-r: 42vw;
-    --ring-card: 25vw;
-  }
-}
-/* Each card rides the ring at its seat, turns back to face the viewer, and dims as it passes behind. */
-.ring-card {
-  --a: calc((var(--spin, 0) + var(--seat, 0)) * 1deg);
-  transform: translate(-50%, -50%) rotateY(var(--a)) translateZ(var(--ring-r)) rotateY(calc(-1 * var(--a))) translateY(var(--lift, 0%));
-  opacity: calc(0.42 + 0.29 * (1 + cos(var(--a))));
-  backface-visibility: hidden;
-}
 /* A soft paper glow behind copy that sits over moving photos, so it always reads. */
 .halo {
   background: radial-gradient(closest-side, rgb(247 241 234 / 0.94) 62%, rgb(247 241 234 / 0.6) 82%, transparent);

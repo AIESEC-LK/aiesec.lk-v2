@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useRef } from "react";
 import {
   easeIn,
   easeInOut,
@@ -10,7 +10,6 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
-  useTime,
   useTransform,
   type MotionStyle,
   type MotionValue,
@@ -27,11 +26,11 @@ import { entities } from "@/constants/entities";
 import { Photo } from "@/components/home/Photo";
 
 /**
- * Each scene (the intro, then every number) gets its own ring of photos orbiting the copy in 3D.
- * The rings drift slowly on their own; scrolling only nudges them, eased through a spring, and
- * each one settles away as the next rises in. Calm enough to linger on, never a spinning top.
+ * Each scene (the intro, then every number) gets its own set of big photos that float up past the
+ * copy as you scroll. Nearer photos are larger and rise faster, farther ones drift slower, so the
+ * page reads as depth. Scroll is eased through a spring, so it floats rather than races.
  */
-const rings: PhotoAsset[][] = [
+const scenes: PhotoAsset[][] = [
   // From campus to the world
   [a.walkingTogether, a.courtyardLaugh, s.threeFriends, a.threeDelegates, a.smilingTrio, s.outdoorLaughter, a.handsUp, a.selfieCrowd],
   // Students leading right now
@@ -55,10 +54,10 @@ const format = (n: number, plus: boolean) => `${Math.round(n).toLocaleString("en
 
 /** Scroll windows: the intro, then one per number. The last one holds to the end. */
 const SPAN = 0.16;
-const windows = rings.map((_, k) => ({
+const windows = scenes.map((_, k) => ({
   from: k === 0 ? 0 : 0.24 + (k - 1) * SPAN,
-  to: k === 0 ? 0.22 : k === rings.length - 1 ? 1 : 0.24 + k * SPAN,
-  last: k === rings.length - 1,
+  to: k === 0 ? 0.22 : k === scenes.length - 1 ? 1 : 0.24 + k * SPAN,
+  last: k === scenes.length - 1,
 }));
 
 export function FirstSteps() {
@@ -66,6 +65,8 @@ export function FirstSteps() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
+  // The photos ride an eased copy of scroll, so they float a beat behind the page.
+  const smooth = useSpring(p, { stiffness: 60, damping: 20, mass: 0.7, restDelta: 0.0001 });
   const introOpacity = useTransform(p, [0, 0.05, 0.18, 0.22], [0, 1, 1, 0]);
   const introY = useTransform(p, [0.18, 0.22], ["0%", "-20%"]);
 
@@ -73,9 +74,9 @@ export function FirstSteps() {
 
   return (
     <section ref={ref} aria-labelledby="steps-heading" className="sheet relative z-30 -mt-[100vh] h-[620vh] bg-paper text-ink">
-      <div className="sticky top-0 h-[100svh] overflow-hidden [perspective:1600px] max-md:[perspective:900px]">
-        {rings.map((photos, k) => (
-          <Ring key={k} photos={photos} scene={k} progress={p} {...windows[k]} />
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        {scenes.map((photos, k) => (
+          <Gallery key={k} photos={photos} scene={k} progress={p} smooth={smooth} {...windows[k]} />
         ))}
 
         <motion.div
@@ -100,22 +101,45 @@ export function FirstSteps() {
   );
 }
 
-/** Slow ambient drift, in degrees per second: about one full lap every two and a half minutes. */
-const DRIFT = 2.4;
-/** How far scrolling through a whole scene turns its ring. Small on purpose: scroll guides, it never spins. */
-const SCROLL_TURN = 26;
-/** Hand-off between rings: the old one settles up and away, then the new one rises in. */
-const FADE = 0.04;
-/** A gentle, uneven lift per seat so the orbit feels hand placed rather than machined. */
-const lifts = [-6, 4, -2, 7, -5, 2, -7, 5];
+/**
+ * Where each photo floats, as a share of the screen. Nearer photos (higher depth) are bigger and
+ * travel faster, farther ones drift slower and sit back a little, so scrolling reads as depth.
+ * The centre column stays mostly clear for the number.
+ */
+type Slot = { x: number; y: number; w: number; depth: number };
+const desktopSlots: Slot[] = [
+  { x: 2, y: 8, w: 18, depth: 1 },
+  { x: 25, y: 60, w: 13, depth: 0.65 },
+  { x: 76, y: 2, w: 16, depth: 0.85 },
+  { x: 81, y: 50, w: 17, depth: 1.15 },
+  { x: 7, y: 72, w: 15, depth: 0.8 },
+  { x: 57, y: 80, w: 19, depth: 1.25 },
+  { x: 39, y: -16, w: 12, depth: 0.55 },
+  { x: 47, y: 102, w: 13, depth: 0.6 },
+];
+const mobileSlots: Slot[] = [
+  { x: 2, y: 4, w: 42, depth: 1 },
+  { x: 56, y: 12, w: 40, depth: 0.8 },
+  { x: -8, y: 42, w: 34, depth: 0.65 },
+  { x: 72, y: 46, w: 34, depth: 0.75 },
+  { x: 4, y: 70, w: 40, depth: 1.15 },
+  { x: 54, y: 76, w: 42, depth: 1.2 },
+  { x: 30, y: -14, w: 32, depth: 0.55 },
+  { x: 28, y: 98, w: 34, depth: 0.6 },
+];
+/** How far a photo of depth 1 travels across its scene, in vh. Close to scroll speed: it floats, never races. */
+const TRAVEL = 58;
+/** Photos arrive just before their number and leave just after, with a short breath between sets. */
+const PAD = 0.012;
 
-function Ring({
+function Gallery({
   photos,
   scene,
   from,
   to,
   last,
   progress,
+  smooth,
 }: {
   photos: PhotoAsset[];
   scene: number;
@@ -123,54 +147,95 @@ function Ring({
   to: number;
   last: boolean;
   progress: MotionValue<number>;
+  smooth: MotionValue<number>;
 }) {
-  const time = useTime();
-  // Scroll is eased through a soft spring, so a fast flick on a trackpad still glides.
-  const smooth = useSpring(progress, { stiffness: 55, damping: 22, mass: 0.6, restDelta: 0.0001 });
-  const start = scene * 17;
-  const first = scene === 0;
+  // Mirror every other scene so each number gets a fresh arrangement.
+  const mirror = scene % 2 === 1;
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      {photos.map((photo, k) => (
+        <FloatingPhoto
+          key={photo.name}
+          photo={photo}
+          desktop={desktopSlots[k % desktopSlots.length]}
+          mobile={mobileSlots[k % mobileSlots.length]}
+          mirror={mirror}
+          tilt={(k % 2 ? 1 : -1) * (1 + (k % 3) * 0.6)}
+          from={from}
+          to={to}
+          last={last}
+          first={scene === 0}
+          progress={progress}
+          smooth={smooth}
+        />
+      ))}
+    </div>
+  );
+}
 
-  const spin = useTransform([smooth, time], ([v, t]: number[]) => {
-    const local = Math.min(1, Math.max(0, (v - from) / (to - from)));
-    return Math.round((start + (DRIFT * t) / 1000 + local * SCROLL_TURN) * 100) / 100;
-  });
-
-  // One ring finishes leaving before the next arrives, so two never blur into each other.
-  const inStart = from;
-  const inEnd = from + (first ? 0.04 : FADE);
-  const outStart = to - FADE;
-  const outEnd = to;
-  const ease = [easeOut, easeInOut, easeIn];
-
-  const opacity = useTransform(progress, last ? [inStart, inEnd] : [inStart, inEnd, outStart, outEnd], last ? [0, 1] : [0, 1, 1, 0], {
-    ease: last ? [easeOut] : ease,
-  });
-  const scale = useTransform(progress, last ? [inStart, inEnd] : [inStart, inEnd, outStart, outEnd], last ? [0.9, 1] : [0.9, 1, 1, 1.08], {
-    ease: last ? [easeOut] : ease,
-  });
-  const rise = useTransform(progress, last ? [inStart, inEnd] : [inStart, inEnd, outStart, outEnd], last ? [5, 0] : [5, 0, 0, -5], {
-    ease: last ? [easeOut] : ease,
-  });
-  // The camera breathes very slightly over the scene instead of swinging.
-  const tilt = useTransform(progress, [from, to], [-15, -11]);
-  const transform = useMotionTemplate`translate(-50%, -50%) translateY(${rise}vh) scale(${scale}) rotateX(${tilt}deg)`;
+function FloatingPhoto({
+  photo,
+  desktop,
+  mobile,
+  mirror,
+  tilt,
+  from,
+  to,
+  last,
+  first,
+  progress,
+  smooth,
+}: {
+  photo: PhotoAsset;
+  desktop: Slot;
+  mobile: Slot;
+  mirror: boolean;
+  tilt: number;
+  from: number;
+  to: number;
+  last: boolean;
+  first: boolean;
+  progress: MotionValue<number>;
+  smooth: MotionValue<number>;
+}) {
+  const depth = desktop.depth;
+  const a = first ? from : from - PAD;
+  const b = last ? 1 : to + PAD;
+  // Rise through the frame on the eased scroll, faster the nearer it is. The last scene comes to rest.
+  const y = useTransform(smooth, [a, b], [TRAVEL * depth, last ? 0 : -TRAVEL * depth]);
+  const rotate = useTransform(smooth, [a, b], [tilt, last ? tilt * 0.4 : -tilt * 0.4]);
+  const fade = 0.04;
+  const opacity = useTransform(
+    progress,
+    last ? [a, a + fade] : [a, a + fade, b - fade, b],
+    last ? [0, 1] : [0, 1, 1, 0],
+    { ease: easeInOut },
+  );
+  const transform = useMotionTemplate`translate3d(0, ${y}vh, 0) rotate(${rotate}deg)`;
+  const near = depth >= 1;
+  const mx = (slot: Slot) => (mirror ? 100 - slot.x - slot.w : slot.x);
 
   return (
-    <motion.div
-      aria-hidden
-      style={{ transform, opacity, "--spin": spin } as MotionStyle}
-      className="ring-stage pointer-events-none absolute left-1/2 top-1/2 h-0 w-0 [transform-style:preserve-3d]"
+    <motion.figure
+      style={
+        {
+          transform,
+          opacity,
+          zIndex: Math.round(depth * 10),
+          "--x": `${mx(desktop)}vw`,
+          "--y": `${desktop.y}vh`,
+          "--w": `${desktop.w}vw`,
+          "--xm": `${mx(mobile)}vw`,
+          "--ym": `${mobile.y}vh`,
+          "--wm": `${mobile.w}vw`,
+        } as MotionStyle
+      }
+      className={`absolute left-[var(--x)] top-[var(--y)] w-[var(--w)] overflow-hidden rounded-[18px] bg-[#e6ded6] ring-[5px] ring-white will-change-transform max-md:left-[var(--xm)] max-md:top-[var(--ym)] max-md:w-[var(--wm)] max-md:rounded-[12px] max-md:ring-[3px] ${
+        near ? "shadow-[0_40px_80px_-30px_rgb(11_27_46/0.55)]" : "shadow-[0_24px_50px_-28px_rgb(11_27_46/0.45)] brightness-[0.97] saturate-[0.9]"
+      }`}
     >
-      {photos.map((photo, k) => (
-        <figure
-          key={photo.name}
-          style={{ "--seat": (k * 360) / photos.length, "--lift": `${lifts[k % lifts.length]}%` } as CSSProperties}
-          className="ring-card absolute left-0 top-0 w-[var(--ring-card)] overflow-hidden rounded-[14px] bg-[#e6ded6] shadow-[0_24px_48px_-22px_rgb(11_27_46/0.5)] ring-[3px] ring-white"
-        >
-          <Photo photo={photo} sizes="(min-width: 768px) 14vw, 28vw" className="aspect-[4/5] w-full object-cover" />
-        </figure>
-      ))}
-    </motion.div>
+      <Photo photo={photo} sizes="(min-width: 768px) 20vw, 42vw" className="aspect-[4/5] w-full object-cover" />
+    </motion.figure>
   );
 }
 
@@ -180,7 +245,7 @@ function Beat({ beat, index, progress }: { beat: (typeof beats)[number]; index: 
   const opacity = useTransform(progress, [start, start + 0.035, start + SPAN - 0.03, start + SPAN], [0, 1, 1, last ? 1 : 0]);
   const scale = useTransform(progress, [start, start + 0.06], [0.94, 1], { ease: easeOut });
   const y = useTransform(progress, [start + SPAN - 0.03, start + SPAN], ["0%", last ? "0%" : "-12%"], { ease: easeIn });
-  // The number rolls up from zero as its ring swings in.
+  // The number rolls up from zero as its photos float in.
   const count = useTransform(progress, [start, start + 0.09], [0, beat.target], { clamp: true, ease: easeOut });
   const text = useTransform(count, (n) => format(n, beat.plus));
   return (
