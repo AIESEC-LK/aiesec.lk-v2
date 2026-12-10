@@ -392,7 +392,8 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 0.15em;
-  padding: 0.3em 0.75em;
+  padding: 0.25em 0.7em;
+  margin: 0 0.15em;
   border-radius: 999px;
   border: 1px solid rgb(255 255 255 / 0.18);
   background: rgb(255 255 255 / 0.06);
