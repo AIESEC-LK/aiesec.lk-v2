@@ -111,13 +111,6 @@ export const nationalPartners: Partner[] = [
     description: "Sri Lankan energy drink brand.",
   },
   {
-    name: "Emerald",
-    slug: "emerald",
-    logo: "/images/partners/Emarald - National Partner.avif",
-    category: "National Partner",
-    description: "Sri Lankan menswear and apparel brand.",
-  },
-  {
     name: "Unilever",
     slug: "unilever",
     logo: "/images/partners/Unilever - National Partner.avif",
