@@ -1,12 +1,18 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import {
+  easeIn,
+  easeInOut,
+  easeOut,
   motion,
   useMotionTemplate,
   useReducedMotion,
   useScroll,
+  useSpring,
+  useTime,
   useTransform,
+  type MotionStyle,
   type MotionValue,
 } from "framer-motion";
 import {
@@ -21,9 +27,9 @@ import { entities } from "@/constants/entities";
 import { Photo } from "@/components/home/Photo";
 
 /**
- * Each scene (the intro, then every number) gets its own carousel of photos that orbits the copy
- * in 3D as you scroll. A ring swings in, turns while its number counts up, then flies past the
- * camera so the next one can take its place.
+ * Each scene (the intro, then every number) gets its own ring of photos orbiting the copy in 3D.
+ * The rings drift slowly on their own; scrolling only nudges them, eased through a spring, and
+ * each one settles away as the next rises in. Calm enough to linger on, never a spinning top.
  */
 const rings: PhotoAsset[][] = [
   // From campus to the world
@@ -94,6 +100,15 @@ export function FirstSteps() {
   );
 }
 
+/** Slow ambient drift, in degrees per second: about one full lap every two and a half minutes. */
+const DRIFT = 2.4;
+/** How far scrolling through a whole scene turns its ring. Small on purpose: scroll guides, it never spins. */
+const SCROLL_TURN = 26;
+/** Hand-off between rings: the old one settles up and away, then the new one rises in. */
+const FADE = 0.04;
+/** A gentle, uneven lift per seat so the orbit feels hand placed rather than machined. */
+const lifts = [-6, 4, -2, 7, -5, 2, -7, 5];
+
 function Ring({
   photos,
   scene,
@@ -109,46 +124,53 @@ function Ring({
   last: boolean;
   progress: MotionValue<number>;
 }) {
-  // Alternate the spin so consecutive rings feel like different rides, not one long loop.
-  const dir = scene % 2 ? -1 : 1;
-  const start = scene * 23;
-  const enterEnd = from + 0.06;
-  const exitStart = to - 0.05;
+  const time = useTime();
+  // Scroll is eased through a soft spring, so a fast flick on a trackpad still glides.
+  const smooth = useSpring(progress, { stiffness: 55, damping: 22, mass: 0.6, restDelta: 0.0001 });
+  const start = scene * 17;
+  const first = scene === 0;
 
-  const spin = useTransform(progress, [from, to], [start, start + dir * (last ? 150 : 120)]);
-  const tilt = useTransform(progress, [from, enterEnd], [-48, -16]);
-  const scale = useTransform(progress, [from, enterEnd, exitStart, to], [0.45, 1, 1, last ? 1 : 1.9]);
-  const opacity = useTransform(progress, [from, from + 0.035, exitStart, to], [0, 1, 1, last ? 1 : 0]);
-  const transform = useMotionTemplate`translate(-50%, -50%) scale(${scale}) rotateX(${tilt}deg)`;
+  const spin = useTransform([smooth, time], ([v, t]: number[]) => {
+    const local = Math.min(1, Math.max(0, (v - from) / (to - from)));
+    return Math.round((start + (DRIFT * t) / 1000 + local * SCROLL_TURN) * 100) / 100;
+  });
+
+  // One ring finishes leaving before the next arrives, so two never blur into each other.
+  const inStart = from;
+  const inEnd = from + (first ? 0.04 : FADE);
+  const outStart = to - FADE;
+  const outEnd = to;
+  const ease = [easeOut, easeInOut, easeIn];
+
+  const opacity = useTransform(progress, last ? [inStart, inEnd] : [inStart, inEnd, outStart, outEnd], last ? [0, 1] : [0, 1, 1, 0], {
+    ease: last ? [easeOut] : ease,
+  });
+  const scale = useTransform(progress, last ? [inStart, inEnd] : [inStart, inEnd, outStart, outEnd], last ? [0.9, 1] : [0.9, 1, 1, 1.08], {
+    ease: last ? [easeOut] : ease,
+  });
+  const rise = useTransform(progress, last ? [inStart, inEnd] : [inStart, inEnd, outStart, outEnd], last ? [5, 0] : [5, 0, 0, -5], {
+    ease: last ? [easeOut] : ease,
+  });
+  // The camera breathes very slightly over the scene instead of swinging.
+  const tilt = useTransform(progress, [from, to], [-15, -11]);
+  const transform = useMotionTemplate`translate(-50%, -50%) translateY(${rise}vh) scale(${scale}) rotateX(${tilt}deg)`;
 
   return (
     <motion.div
       aria-hidden
-      style={{ transform, opacity }}
+      style={{ transform, opacity, "--spin": spin } as MotionStyle}
       className="ring-stage pointer-events-none absolute left-1/2 top-1/2 h-0 w-0 [transform-style:preserve-3d]"
     >
       {photos.map((photo, k) => (
-        <RingCard key={photo.name} photo={photo} offset={(k * 360) / photos.length} spin={spin} />
+        <figure
+          key={photo.name}
+          style={{ "--seat": (k * 360) / photos.length, "--lift": `${lifts[k % lifts.length]}%` } as CSSProperties}
+          className="ring-card absolute left-0 top-0 w-[var(--ring-card)] overflow-hidden rounded-[14px] bg-[#e6ded6] shadow-[0_24px_48px_-22px_rgb(11_27_46/0.5)] ring-[3px] ring-white"
+        >
+          <Photo photo={photo} sizes="(min-width: 768px) 14vw, 28vw" className="aspect-[4/5] w-full object-cover" />
+        </figure>
       ))}
     </motion.div>
-  );
-}
-
-function RingCard({ photo, offset, spin }: { photo: PhotoAsset; offset: number; spin: MotionValue<number> }) {
-  // Each card rides the ring but turns back to face the viewer, like a carousel seat.
-  const transform = useTransform(spin, (v) => {
-    const angle = (v + offset).toFixed(2);
-    return `translate(-50%, -50%) rotateY(${angle}deg) translateZ(var(--ring-r)) rotateY(-${angle}deg)`;
-  });
-  // Cards at the back of the ring fade a little, so the eye reads the depth.
-  const opacity = useTransform(spin, (v) => Math.round((0.4 + 0.6 * ((Math.cos(((v + offset) * Math.PI) / 180) + 1) / 2)) * 1000) / 1000);
-  return (
-    <motion.figure
-      style={{ transform, opacity }}
-      className="absolute left-0 top-0 w-[var(--ring-card)] overflow-hidden rounded-[12px] bg-[#e6ded6] shadow-[0_22px_44px_-20px_rgb(11_27_46/0.55)] ring-4 ring-white"
-    >
-      <Photo photo={photo} sizes="(min-width: 768px) 14vw, 28vw" className="aspect-[4/5] w-full object-cover" />
-    </motion.figure>
   );
 }
 
@@ -156,10 +178,10 @@ function Beat({ beat, index, progress }: { beat: (typeof beats)[number]; index: 
   const start = 0.24 + index * SPAN;
   const last = index === beats.length - 1;
   const opacity = useTransform(progress, [start, start + 0.035, start + SPAN - 0.03, start + SPAN], [0, 1, 1, last ? 1 : 0]);
-  const scale = useTransform(progress, [start, start + 0.06], [0.8, 1]);
-  const y = useTransform(progress, [start + SPAN - 0.03, start + SPAN], ["0%", last ? "0%" : "-30%"]);
+  const scale = useTransform(progress, [start, start + 0.06], [0.94, 1], { ease: easeOut });
+  const y = useTransform(progress, [start + SPAN - 0.03, start + SPAN], ["0%", last ? "0%" : "-12%"], { ease: easeIn });
   // The number rolls up from zero as its ring swings in.
-  const count = useTransform(progress, [start, start + 0.08], [0, beat.target], { clamp: true });
+  const count = useTransform(progress, [start, start + 0.09], [0, beat.target], { clamp: true, ease: easeOut });
   const text = useTransform(count, (n) => format(n, beat.plus));
   return (
     <motion.div
