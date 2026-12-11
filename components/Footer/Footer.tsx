@@ -19,7 +19,7 @@ const getInvolved = [
   { href: links.signup, label: "Global Volunteer" },
   { href: links.apply, label: "Global Talent" },
   { href: links.apply, label: "Global Teacher" },
-  { href: "/sincerely-sri-lankan", label: "Come to Sri Lanka" },
+  { href: links.sincerely, label: "Come to Sri Lanka" },
 ];
 
 /** Brand marks (Simple Icons paths, 24x24). */

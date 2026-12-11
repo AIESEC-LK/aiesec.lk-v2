@@ -4,9 +4,9 @@ export const links = {
   aiesecOrg: "https://aiesec.org",
   /** Sincerely Sri Lankan, our site for international youth coming to the island (iCX). */
   sincerely: "https://sincerely.aiesec.lk",
-  /** The iGV and iGT search tool on Sincerely Sri Lankan; visitors pick the programme there. */
+  /** Search tools for international youth: iGV volunteer projects and iGT internships in Sri Lanka. */
   igvSearch: "https://igv-searchtool.aiesec.lk",
-  igtSearch: "https://sincerely.aiesec.lk/search-tool",
+  igtSearch: "https://igt-searchtool.aiesec.lk",
 } as const;
 
 export const navGroups = [
@@ -21,9 +21,9 @@ export const navGroups = [
   {
     label: "Come to Sri Lanka",
     items: [
-      { href: "https://sincerely.aiesec.lk", label: "Sincerely Sri Lankan", note: "For international youth" },
-      { href: "https://igv-searchtool.aiesec.lk", label: "Volunteer in Sri Lanka", note: "iGV search tool" },
-      { href: "https://sincerely.aiesec.lk/search-tool", label: "Intern in Sri Lanka", note: "iGT search tool" },
+      { href: links.sincerely, label: "Sincerely Sri Lankan", note: "For international youth" },
+      { href: links.igvSearch, label: "Volunteer in Sri Lanka", note: "iGV search tool" },
+      { href: links.igtSearch, label: "Intern in Sri Lanka", note: "iGT search tool" },
     ],
   },
   {

@@ -5,6 +5,7 @@ import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform, t
 import Link from "next/link";
 import { congressPhotos as c, islandPhotos as i, type PhotoAsset } from "@/constants/photos";
 import { Photo } from "@/components/home/Photo";
+import { links } from "@/constants/site";
 
 /** Young people from around the world in Sri Lanka, as a wall of snaps in three drifting columns. */
 const columns: { photo: PhotoAsset; place: string }[][] = [
@@ -93,9 +94,9 @@ function Copy() {
         <Link href="/#programmes" className="rounded-full bg-white px-6 py-3.5 font-bold text-ink transition-transform hover:-translate-y-0.5">
           Go abroad
         </Link>
-        <Link href="/sincerely-sri-lankan" className="rounded-full px-6 py-3.5 font-bold ring-1 ring-white/60 transition-colors hover:bg-white/10">
+        <a href={links.sincerely} className="rounded-full px-6 py-3.5 font-bold ring-1 ring-white/60 transition-colors hover:bg-white/10">
           Come to Sri Lanka
-        </Link>
+        </a>
       </div>
       <p className="mt-8 border-l-2 border-sun pl-4 text-sm text-white/75">Exchange participants and delegates from across the world, here in Sri Lanka</p>
     </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { albumPhotos as a, congressPhotos as c, featurePhotos as f, worldPhotos as w, type PhotoAsset } from "@/constants/photos";
 import { links } from "@/constants/site";
@@ -84,9 +83,9 @@ function Finale({ inline = false }: { inline?: boolean }) {
         <a href="#programmes" className="rounded-full bg-white px-6 py-3.5 font-bold text-ink transition-transform hover:-translate-y-0.5">
           Go abroad
         </a>
-        <Link href="/sincerely-sri-lankan" className="rounded-full bg-blue px-6 py-3.5 font-bold text-white transition-transform hover:-translate-y-0.5">
+        <a href={links.sincerely} className="rounded-full bg-blue px-6 py-3.5 font-bold text-white transition-transform hover:-translate-y-0.5">
           Come to Sri Lanka
-        </Link>
+        </a>
         <a href={links.signup} className="rounded-full px-6 py-3.5 font-bold ring-1 ring-white/50 transition-colors hover:bg-white/10">
           Join a chapter
         </a>
